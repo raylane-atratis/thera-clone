@@ -28,6 +28,7 @@
 @use "components/search-modal";
 @use "components/swiper";
 @use "components/card_materiais_gratuitos";
+@use "components/content-card-imprensa";
 
 // 4. Blocos (ACF Flexible Content)
 // Sempre que criar um bloco novo, importe aqui
@@ -44,6 +45,8 @@
 @use "blocks/secao_imagem_lista";
 @use "blocks/secao_quem_somos";
 @use "blocks/secao_empreendimentos";
+@use "blocks/secao_imprensa";
+@use "blocks/secao_contato_imprensa";
 
 // 5. Páginas Específicas
 @use "pages/not-found";

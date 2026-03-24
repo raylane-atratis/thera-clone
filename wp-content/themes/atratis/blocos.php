@@ -53,6 +53,12 @@ endif;
         elseif (get_row_layout() == 'secao_empreendimentos' && get_sub_field('exibir')):
             get_template_part('template-parts-blocos/secao_empreendimentos');
 
+        elseif (get_row_layout() == 'secao_imprensa' && get_sub_field('exibir')):
+            get_template_part('template-parts-blocos/secao_imprensa');
+
+        elseif (get_row_layout() == 'secao_contato_imprensa' && get_sub_field('exibir')):
+            get_template_part('template-parts-blocos/secao_contato_imprensa');
+
         endif;
 
 ?>

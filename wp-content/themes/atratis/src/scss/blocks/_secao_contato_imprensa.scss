@@ -1,0 +1,121 @@
+@use "../base/variables" as vars;
+@use "../base/mixins" as mix;
+
+.secao-contato-imprensa {
+  @include mix.section-padding;
+  background-color: #f3f5f9;
+
+  .row {
+    // Adjust column ordering based on 'imagem-direita'
+    .col-imagem {
+      order: 1;
+
+      @include mix.mobile {
+        order: 2; // Always push image down on mobile if needed, or adjust as preferred
+        margin-top: vars.$spacing-xl;
+      }
+    }
+    .col-conteudo {
+      order: 2;
+
+      @include mix.mobile {
+        order: 1;
+      }
+    }
+  }
+
+  &.imagem-direita {
+    .col-imagem {
+      order: 2;
+    }
+    .col-conteudo {
+      order: 1;
+    }
+  }
+
+  .wrapper-imagem {
+    img {
+      border-radius: 0 40px 0 40px; // Leaf-like shape from Figma
+      box-shadow: vars.$shadow-lg;
+      object-fit: cover;
+      width: 100%;
+      height: auto;
+
+      @include mix.mobile {
+        border-radius: 0 20px 0 20px;
+      }
+    }
+  }
+
+  .wrapper-conteudo {
+    max-width: 300px;
+
+    &.ms-auto {
+      margin-left: auto;
+    }
+
+    .subtitulo-tag {
+      display: inline-block;
+      font-family: vars.$font-heading;
+      font-size: 18px;
+      font-weight: 400;
+      color: vars.$primary-color; // Light green from Figma
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: vars.$spacing-sm;
+    }
+
+    .titulo-bloco {
+      font-family: vars.$font-heading;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: vars.$text-color-dark; // Dark green from Figma
+      margin-bottom: vars.$spacing-md;
+      line-height: 1.2;
+
+      @include mix.mobile {
+        font-size: 2rem;
+      }
+    }
+
+    .texto-editor {
+      font-family: vars.$font-primary;
+      font-size: 1.1rem;
+      color: vars.$text-color; // Gray
+      line-height: 1.6;
+    }
+
+    .wrapper-logo {
+      margin-top: vars.$spacing-lg;
+      img {
+        max-width: 216px;
+        height: auto;
+        object-fit: contain;
+      }
+    }
+
+    .wrapper-telefone {
+      margin-top: vars.$spacing-md;
+
+      .link-whatsapp {
+        font-family: vars.$font-primary;
+        font-size: 2rem;
+        font-weight: 400;
+        color: vars.$primary-color; // Bright green
+        text-decoration: none;
+        transition: vars.$transition-base;
+
+        svg {
+          width: 25px;
+          height: 25px;
+          transition: vars.$transition-fast;
+        }
+
+        &:hover {
+          opacity: 0.8;
+          transform: translateX(5px);
+        }
+      }
+    }
+  }
+}

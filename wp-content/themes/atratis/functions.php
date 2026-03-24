@@ -562,3 +562,77 @@ function bloquear_single_materias_gratuitos() {
         exit;
     }
 }
+
+/**
+ * Bloqueia o acesso à página individual (Single) do CPT Imprensa
+ * Redirecionando o usuário de volta para a página de listagem (Archive)
+ */
+add_action( 'template_redirect', 'bloquear_single_imprensa' );
+
+function bloquear_single_imprensa() {
+    // Confirme se o slug do seu post type é exatamente 'imprensa'
+    if ( is_singular( 'imprensa' ) ) {
+        
+        // Pega o link automático da sua página de listagem
+        $link_da_listagem = get_post_type_archive_link( 'imprensa' );
+        
+        // Redireciona o usuário para a listagem (301 indica que a página individual não existe mais)
+        wp_safe_redirect( $link_da_listagem, 301 );
+        exit;
+    }
+}
+
+/**
+ * ============================================================
+ * AJAX: Load More Imprensa (Numeric Pagination)
+ * ============================================================
+ */
+function atratis_load_imprensa_page() {
+    $paged = isset($_POST['paged']) ? intval($_POST['paged']) : 1;
+
+    $args = array(
+        'post_type'      => 'imprensa',
+        'posts_per_page' => 6, // Change this to your desired number of posts per page
+        'paged'          => $paged,
+        'post_status'    => 'publish',
+    );
+
+    $query = new WP_Query($args);
+
+    ob_start();
+
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+						echo '<div class="col-lg-4">';
+            get_template_part('template-parts/content-card-imprensa');
+						echo '</div>';
+        }
+    }
+
+    $html = ob_get_clean();
+
+    // Generate numeric pagination
+    $pagination_html = paginate_links(array(
+        'base'      => '%_%',
+        'format'    => '?paged=%#%',
+        'current'   => max(1, $paged),
+        'total'     => $query->max_num_pages,
+        'prev_text' => '&laquo; Anterior',
+        'next_text' => 'Próxima &raquo;',
+        'type'      => 'list', // Best format for styling
+    ));
+
+    wp_reset_postdata();
+
+    if ($html) {
+        wp_send_json_success(array(
+            'html'            => $html,
+            'pagination_html' => $pagination_html,
+        ));
+    } else {
+        wp_send_json_error(array('message' => 'Nenhum conteúdo encontrado.'));
+    }
+}
+add_action('wp_ajax_load_imprensa_page', 'atratis_load_imprensa_page');
+add_action('wp_ajax_nopriv_load_imprensa_page', 'atratis_load_imprensa_page');

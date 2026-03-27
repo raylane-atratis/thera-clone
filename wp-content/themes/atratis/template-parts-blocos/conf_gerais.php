@@ -21,7 +21,8 @@ $imagemBG = get_sub_field('imagem_bg');
 if ($escolhaBG == 0 && $corBG):
     $BG = "background-color: " . $corBG . ";";
 elseif ($escolhaBG == 1 && $imagemBG):
-    $BG = "background-image:url('" . $imagemBG . "'); background-repeat: no-repeat; background-size: cover; background-position: center;";
+    $urlBG = is_array($imagemBG) ? $imagemBG['url'] : $imagemBG;
+    $BG = "background-image:url('" . $urlBG . "'); background-repeat: no-repeat; background-size: cover; background-position: center;";
 else:
     $BG = "";
 endif;

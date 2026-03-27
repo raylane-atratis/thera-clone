@@ -26,21 +26,20 @@
   .subtitulo-tag {
     display: inline-block;
     font-family: $font-primary;
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: 1.125rem;
+    font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     color: $secondary-color;
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
   }
 
   .titulo-bloco {
-    font-family: $font-primary;
-    font-size: 2.5rem; // ~56px
-    line-height: 52px;
-    font-weight: 600;
-    color: #1d1d1b;
-    margin-bottom: 1.5rem;
+    font-family: $font-heading;
+    font-size: 2.375rem; // ~56px
+    line-height: 47px;
+    font-weight: 700;
+    color: $secondary-color;
 
     /*  max-width: 524px; */
 
@@ -52,7 +51,7 @@
   }
 
   .texto-editor {
-    font-size: 0.938rem;
+    font-size: 1rem;
     color: $text-color;
     font-weight: 300;
     line-height: 26px;
@@ -82,20 +81,11 @@
 
   // --- Botão ---
   .btn-primary {
-    display: inline-block;
-    padding: 12px 40px;
-    background-color: $secondary-color;
-    color: #fff;
-    font-weight: 600;
-    border-radius: 50px;
-    text-decoration: none;
-    text-transform: uppercase; // Opcional
-    transition: all 0.3s;
-    text-align: center;
+    width: fit-content;
+    color: $secondary-color;
 
     &:hover {
-      background-color: darken($secondary-color, 10%);
-      transform: translateY(-2px);
+      color: #fff;
     }
   }
 

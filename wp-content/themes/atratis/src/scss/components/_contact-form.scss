@@ -4,10 +4,7 @@
 .custom-contact-form {
   // Container principal
   border-radius: 20px;
-  background: var(
-    --Gradiente,
-    linear-gradient(273deg, #000927 -1.19%, #002b7a 99.69%)
-  );
+  background: $secondary-color;
   padding: $spacing-xl; // Aprox 40px
   color: $background-color;
 
@@ -17,14 +14,13 @@
 
   &__title {
     font-family: $font-heading; // Inter Tight (ou Lexend se configurado assim)
-    font-size: 32px;
+    font-size: 25px;
     font-weight: 700;
-    margin-bottom: $spacing-md;
+    margin-bottom: 10px;
     color: $background-color;
 
     @include mobile {
       font-size: 26px;
-      margin-bottom: $spacing-md;
     }
   }
 
@@ -48,6 +44,7 @@
   select.custom-contact-form__input {
     width: 100%;
     margin-top: 8px; // 1° Ajuste: Margem no topo para separar o label e o input
+    margin-bottom: 12px;
     background-color: $background-color;
     border: none;
     border-radius: 5px; // Cantos moderadamente arredondados para inputs
@@ -182,6 +179,12 @@
     &:focus {
       background-color: $tertiary-color;
     }
+  }
+
+  // AJustar a posição do botão de enviar
+  .text-md-end p {
+    display: flex;
+    flex-direction: row-reverse;
   }
 
   // Respostas de validação e loaders do CF7

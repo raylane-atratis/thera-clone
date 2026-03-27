@@ -18,6 +18,8 @@ $estiloVisual = get_sub_field('estilo_visual'); // 'default', 'shape_roxo', 'fun
 $btn = get_sub_field('botao'); 
 $btnNome = $btn['texto'] ?? '';
 $btnLink = $btn['link'] ?? '';
+$btnSvg = $btn['svg'] ?? '';
+$btnNewTab = $btn['new_aba'] ?? false;
 
 // Lógica de Classes
 // Lógica de Classes
@@ -95,8 +97,11 @@ $class = get_sub_field('classe');
                     <?php endif; ?>
 
                     <?php if ($btnNome && $btnLink) : ?>
-                        <a href="<?php echo esc_url($btnLink); ?>" class="btn-primary">
+                        <a href="<?php echo esc_url($btnLink); ?>" class="btn btn-primary" target="<?php echo $btnNewTab ? '_blank' : '_self'; ?>">
                             <?php echo esc_html($btnNome); ?>
+                            <?php if ($btnSvg) : ?>
+                                <?php echo $btnSvg; ?>
+                            <?php endif; ?>
                         </a>
                     <?php endif; ?>
 

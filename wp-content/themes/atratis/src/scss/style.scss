@@ -29,6 +29,7 @@
 @use "components/swiper";
 @use "components/card_materiais_gratuitos";
 @use "components/content-card-imprensa";
+@use "components/card_nossas_lojas";
 
 // 4. Blocos (ACF Flexible Content)
 // Sempre que criar um bloco novo, importe aqui
@@ -53,3 +54,4 @@
 @use "pages/page-gutenberg";
 @use "pages/search";
 @use "pages/archive-materiais";
+@use "pages/archive-nossas-lojas";

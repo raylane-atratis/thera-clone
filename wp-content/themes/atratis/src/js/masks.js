@@ -50,3 +50,74 @@ export function initPhoneMasks() {
     });
   });
 }
+
+export function initCpfMasks() {
+  const cpfInputs = document.querySelectorAll(".cpf");
+
+  cpfInputs.forEach((input) => {
+    input.addEventListener("input", function (e) {
+      let value = e.target.value.replace(/\D/g, "");
+
+      if (value.length > 11) {
+        value = value.substring(0, 11);
+      }
+
+      if (value.length <= 3) {
+        e.target.value = value;
+      } else if (value.length <= 6) {
+        e.target.value = value.substring(0, 3) + "." + value.substring(3);
+      } else if (value.length <= 9) {
+        e.target.value =
+          value.substring(0, 3) +
+          "." +
+          value.substring(3, 6) +
+          "." +
+          value.substring(6);
+      } else {
+        e.target.value =
+          value.substring(0, 3) +
+          "." +
+          value.substring(3, 6) +
+          "." +
+          value.substring(6, 9) +
+          "-" +
+          value.substring(9);
+      }
+    });
+
+    input.addEventListener("paste", function () {
+      setTimeout(() => {
+        let event = new Event("input", { bubbles: true });
+        input.dispatchEvent(event);
+      }, 0);
+    });
+  });
+}
+
+export function initMoneyMasks() {
+  const moneyInputs = document.querySelectorAll(".dinheiro");
+
+  moneyInputs.forEach((input) => {
+    input.addEventListener("input", function (e) {
+      let value = e.target.value.replace(/\D/g, "");
+      
+      if (!value) {
+        e.target.value = "";
+        return;
+      }
+      
+      value = (parseInt(value, 10) / 100).toFixed(2) + "";
+      value = value.replace(".", ",");
+      value = value.replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1.");
+      
+      e.target.value = value ? "R$ " + value : "";
+    });
+    
+    input.addEventListener("paste", function () {
+      setTimeout(() => {
+        let event = new Event("input", { bubbles: true });
+        input.dispatchEvent(event);
+      }, 0);
+    });
+  });
+}

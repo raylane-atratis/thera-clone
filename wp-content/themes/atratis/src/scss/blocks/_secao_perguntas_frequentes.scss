@@ -2,7 +2,11 @@
 @use "../base/mixins" as *;
 
 .secao-faq {
-  background-color: #f8f9fa; // Background sutil em cinza claro proeminente no Figma
+  background: linear-gradient(
+    180deg,
+    #f3f5f9 0%,
+    #fff 100%
+  ); // Background sutil em cinza claro proeminente no Figma
   padding: $spacing-2xl 0;
 
   .faq__header {
@@ -32,24 +36,21 @@
 
   .faq__item {
     background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    border-radius: 16px;
+    border: 1px solid #ebebeb;
     overflow: hidden;
-    transition: box-shadow $transition-fast;
+    transition: border-color $transition-fast;
 
     &:hover {
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      border-color: darken(#ebebeb, 10%);
     }
 
     &.active {
-      .faq__question-label::before {
-        content: "Fechar";
+      .faq__question-icon--plus {
+        display: none;
       }
-      .faq__question-icon {
-        &::after {
-          transform: translate(-50%, -50%) rotate(90deg);
-          opacity: 0; // Desaparece o traço vertical formando um Menos (-)
-        }
+      .faq__question-icon--minus {
+        display: block;
       }
     }
   }
@@ -92,59 +93,22 @@
       flex-shrink: 0;
     }
 
-    &-label {
-      color: $text-color;
-      font-family: $font-primary;
-      font-size: 15px;
-      font-weight: 500;
+    &-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
 
-      &::before {
-        content: "Mostrar resposta";
-      }
-
-      @include mobile {
-        // No mobile mostramos apenas o ícone por espaço
-        display: none;
+      svg {
+        display: block;
+        width: 31px;
+        height: auto;
       }
     }
 
-    &-icon {
-      position: relative;
-      width: 30px;
-      height: 30px;
-      background-color: $secondary-color;
-      border-radius: 50%;
-      flex-shrink: 0;
-      transition: background-color $transition-fast;
-
-      // Traço horizontal (Sempre visível independentemente de + ou -)
-      &::before {
-        content: "";
-        position: absolute;
-        width: 12px;
-        height: 2px;
-        background-color: $background-color;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        border-radius: 1px;
-      }
-
-      // Traço vertical do '+' (Gira e some quando ativo)
-      &::after {
-        content: "";
-        position: absolute;
-        width: 2px;
-        height: 12px;
-        background-color: $background-color;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        border-radius: 1px;
-        transition:
-          transform $transition-fast,
-          opacity $transition-fast;
-      }
+    &-icon--minus {
+      display: none;
     }
   }
 
@@ -167,9 +131,69 @@
 
       p {
         margin-bottom: 16px;
-        &:last-child {
-          margin-bottom: 0;
-        }
+      }
+    }
+  }
+
+  .faq__btn-whats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: $text-color;
+    text-decoration: none;
+    margin-top: 16px;
+    width: 100%;
+    strong {
+      color: $text-color-dark;
+      font-weight: 700;
+    }
+
+    svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    &:hover strong {
+      text-decoration: underline;
+    }
+  }
+
+  .faq__divider-container {
+    margin-top: $spacing-2xl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+
+    &::after {
+      content: "";
+      flex-grow: 1;
+      height: 1px;
+      background-color: #ebebeb;
+    }
+
+    .faq__btn-fale-conosco {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 24px;
+      text-decoration: none;
+      font-family: $font-primary;
+      font-size: 14px;
+      font-weight: 500;
+      color: $text-color;
+
+      svg {
+        width: 27px;
+        height: auto;
+        flex-shrink: 0;
+      }
+
+      &:hover .faq__fale-conosco-text {
+        color: $secondary-color;
+        text-decoration: underline;
       }
     }
   }

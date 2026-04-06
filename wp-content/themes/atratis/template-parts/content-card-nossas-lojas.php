@@ -11,42 +11,63 @@ $post_id = get_the_ID();
 $categories = get_the_category();
 $cat_name = !empty($categories) ? $categories[0]->name : '';
 $title = get_the_title();
-$post_slug = $post->post_name;
-$permalink = get_field('link_do_botao', $post_id);
-$date = get_the_date('d, F, Y');
+$horario = get_field('horario', $post_id);
+$endereco = get_field('endereco', $post_id);
+$link_botao = get_field('link_botao', $post_id);
 $thumb_id = get_post_thumbnail_id($post_id);
+
+$link_url = isset($link_botao['url']) ? $link_botao['url'] : (is_string($link_botao) ? $link_botao : '#');
+$link_target = isset($link_botao['target']) && $link_botao['target'] ? $link_botao['target'] : '_blank';
+$link_title = isset($link_botao['title']) && $link_botao['title'] ? $link_botao['title'] : 'Ver no mapa';
 ?>
 
 <article <?php post_class('card-nossas-lojas'); ?>>
-    <a href="<?php echo esc_url($permalink); ?>" class="card-nossas-lojas__link" aria-label="<?php echo esc_attr(sprintf('Ver material: %s', $title)); ?>" target="_blank">
-
-        <div class="card-nossas-lojas__imagem">
-            <?php if ($cat_name): ?>
-                    <span class="card-nossas-lojas__categoria"><?php echo esc_html($cat_name); ?></span>
-            <?php endif; ?>
-
-            <?php if ($thumb_id): ?>
-                    <?php echo wp_get_attachment_image($thumb_id, 'medium_large', false, [
-                        'class' => 'card-nossas-lojas__img',
-                        'loading' => 'lazy',
-                    ]); ?>
-            <?php endif; ?>
-        </div>
-
-        <strong class="card-nossas-lojas__titulo"><?php echo esc_html($title); ?></strong>
-
-        <?php if (has_excerpt() && !is_front_page()): ?>
-                <div class="card-nossas-lojas__descricao">
-                    <?php echo wp_kses_post(get_the_excerpt()); ?>
-                </div>
+    <div class="card-nossas-lojas__imagem">
+        <?php if ($cat_name): ?>
+            <span class="card-nossas-lojas__categoria"><?php echo esc_html($cat_name); ?></span>
         <?php endif; ?>
 
-        <span class="btn card-nossas-lojas__btn">
-            <?php echo get_field('texto_do_botao', $post_id); ?>
-            <svg width="28" height="14" viewBox="0 0 28 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M26.9763 4.66511L22.4608 0.328102C22.3523 0.224138 22.2233 0.141619 22.0811 0.0853057C21.9389 0.0289925 21.7864 0 21.6324 0C21.4784 0 21.3258 0.0289925 21.1837 0.0853057C21.0415 0.141619 20.9124 0.224138 20.804 0.328102C20.5866 0.535927 20.4647 0.817058 20.4647 1.1101C20.4647 1.40313 20.5866 1.68426 20.804 1.89209L24.9577 5.87415H1.1668C0.857342 5.87415 0.560563 5.99101 0.341746 6.19903C0.12293 6.40705 0 6.68918 0 6.98336C0 7.27754 0.12293 7.55967 0.341746 7.76769C0.560563 7.97571 0.857342 8.09257 1.1668 8.09257H25.0278L20.804 12.0968C20.6946 12.1999 20.6078 12.3226 20.5486 12.4578C20.4893 12.5929 20.4588 12.7379 20.4588 12.8844C20.4588 13.0308 20.4893 13.1758 20.5486 13.3109C20.6078 13.4461 20.6946 13.5688 20.804 13.6719C20.9124 13.7759 21.0415 13.8584 21.1837 13.9147C21.3258 13.971 21.4784 14 21.6324 14C21.7864 14 21.9389 13.971 22.0811 13.9147C22.2233 13.8584 22.3523 13.7759 22.4608 13.6719L26.9763 9.36816C27.6318 8.74423 28 7.89846 28 7.01664C28 6.13481 27.6318 5.28905 26.9763 4.66511Z" fill="#00512A"/>
-            </svg>
-        </span>
+        <?php if ($thumb_id): ?>
+            <?php if ($link_url !== '#'): ?>
+                <a href="<?php echo esc_url($link_url); ?>" target="<?php echo esc_attr($link_target); ?>" aria-label="<?php echo esc_attr(sprintf('Ver mapa: %s', $title)); ?>">
+            <?php endif; ?>
+            
+            <?php echo wp_get_attachment_image($thumb_id, 'medium_large', false, [
+                'class' => 'card-nossas-lojas__img',
+                'loading' => 'lazy',
+            ]); ?>
+            
+            <?php if ($link_url !== '#'): ?>
+                </a>
+            <?php endif; ?>
+        <?php endif; ?>
+    </div>
 
-    </a>
+    <div class="card-nossas-lojas__conteudo">
+        <h3 class="card-nossas-lojas__titulo"><?php echo esc_html($title); ?></h3>
+
+        <?php if ($horario): ?>
+            <div class="card-nossas-lojas__meta card-nossas-lojas__horario">
+                <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M11.5 23C5.15871 23 0 17.8413 0 11.5C0 5.15871 5.15871 0 11.5 0C17.8413 0 23 5.15871 23 11.5C23 17.8413 17.8413 23 11.5 23ZM11.5 1.91667C6.21575 1.91667 1.91667 6.21575 1.91667 11.5C1.91667 16.7843 6.21575 21.0833 11.5 21.0833C16.7843 21.0833 21.0833 16.7843 21.0833 11.5C21.0833 6.21575 16.7843 1.91667 11.5 1.91667ZM16.2917 11.5C16.2917 10.97 15.8633 10.5417 15.3333 10.5417H12.4583V5.75C12.4583 5.22004 12.029 4.79167 11.5 4.79167C10.971 4.79167 10.5417 5.22004 10.5417 5.75V11.5C10.5417 12.03 10.971 12.4583 11.5 12.4583H15.3333C15.8633 12.4583 16.2917 12.03 16.2917 11.5Z" fill="#00512A"/>
+                </svg>
+                <span><?php echo esc_html($horario); ?></span>
+            </div>
+        <?php endif; ?>
+
+        <?php if ($endereco): ?>
+            <div class="card-nossas-lojas__meta card-nossas-lojas__endereco">
+                <?php echo wp_kses_post($endereco); ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if ($link_botao): ?>
+            <a href="<?php echo esc_url($link_url); ?>" class="btn card-nossas-lojas__btn" target="<?php echo esc_attr($link_target); ?>">
+                <svg width="26" height="31" viewBox="0 0 26 31" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M13 0C9.55357 0.00376015 6.24937 1.36306 3.81226 3.77971C1.37515 6.19635 0.00413694 9.47299 0 12.8908C0 16.2104 2.59192 21.4055 7.70414 28.3314C8.31273 29.1582 9.10958 29.8309 10.0298 30.2946C10.9501 30.7583 11.9678 31 13 31C14.0322 31 15.0499 30.7583 15.9702 30.2946C16.8904 29.8309 17.6873 29.1582 18.2959 28.3314C23.4081 21.4055 26 16.2104 26 12.8908C25.9959 9.47299 24.6249 6.19635 22.1877 3.77971C19.7506 1.36306 16.4464 0.00376015 13 0ZM13 18.0291C11.9696 18.0291 10.9623 17.726 10.1055 17.1583C9.24877 16.5906 8.58101 15.7837 8.18668 14.8396C7.79236 13.8955 7.68918 12.8567 7.89021 11.8544C8.09123 10.8522 8.58743 9.93159 9.31604 9.20902C10.0447 8.48645 10.973 7.99437 11.9836 7.79501C12.9942 7.59566 14.0418 7.69797 14.9937 8.08903C15.9457 8.48008 16.7594 9.1423 17.3319 9.99195C17.9043 10.8416 18.2099 11.8405 18.2099 12.8624C18.2099 14.2327 17.661 15.5468 16.684 16.5158C15.7069 17.4847 14.3818 18.0291 13 18.0291Z" fill="#00512A"/>
+                </svg>
+                <?php echo esc_html($link_title); ?>
+            </a>
+        <?php endif; ?>
+    </div>
 </article>

@@ -7,6 +7,7 @@
   background: $secondary-color;
   padding: $spacing-xl; // Aprox 40px
   color: $background-color;
+  position: relative;
 
   @include mobile {
     padding: $spacing-lg;
@@ -157,34 +158,17 @@
   }
 
   &__submit {
-    background-color: $secondary-color;
-    color: $background-color;
-    border: none;
-    border-radius: $radius-md; // Seguindo design tokens do _variables (8px)
-    padding: 14px 40px;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color $transition-fast;
-    width: 100%;
-
-    @include tablet {
-      width: auto;
-      min-width: 150px;
-      display: block;
-      margin-left: auto; // Garante que o botão vá totalmente para a direita
-    }
-
-    &:hover,
-    &:focus {
-      background-color: $tertiary-color;
-    }
   }
 
   // AJustar a posição do botão de enviar
-  .text-md-end p {
+  .text-md-end,
+  .text-end {
     display: flex;
     flex-direction: row-reverse;
+    p {
+      display: flex;
+      flex-direction: row-reverse;
+    }
   }
 
   // Respostas de validação e loaders do CF7

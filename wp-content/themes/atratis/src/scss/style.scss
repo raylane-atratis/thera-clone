@@ -48,6 +48,24 @@
 @use "blocks/secao_empreendimentos";
 @use "blocks/secao_imprensa";
 @use "blocks/secao_contato_imprensa";
+@use "blocks/secao_evolucao_obra";
+@use "blocks/secao_banner";
+@use "blocks/secao-oferta";
+@use "blocks/secao_full_carrossel";
+@use "blocks/secao-diferenciais";
+@use "blocks/secao_ficha_tecnica";
+@use "blocks/secao-video-inst";
+@use "blocks/secao-plantas";
+@use "blocks/secao-localizacao";
+@use "blocks/secao-newsletter-empreendimentos";
+@use "blocks/secao_timeline";
+@use "blocks/secao_proposito";
+@use "blocks/secao_certificados";
+@use "blocks/secao-linha-produtos";
+@use "blocks/secao_video";
+@use "blocks/secao_conquistas";
+@use "blocks/secao_pilares_esg";
+@use "blocks/secao_ods";
 
 // 5. Páginas Específicas
 @use "pages/not-found";

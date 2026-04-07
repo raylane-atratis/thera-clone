@@ -22,6 +22,12 @@
     }
   }
 
+  &.quem-somos {
+    p {
+      color: $secondary-color;
+    }
+  }
+
   // --- Tipografia ---
   .subtitulo-tag {
     display: inline-block;

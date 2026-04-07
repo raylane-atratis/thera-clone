@@ -88,3 +88,7 @@ $desktop-lg: 1440px;
     border-radius: 3px;
   }
 }
+
+@function rem($pixel) {
+  @return calc($pixel / 16) + rem;
+}

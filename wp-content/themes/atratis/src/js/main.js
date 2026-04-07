@@ -23,6 +23,11 @@ import { initSecaoDepoimentoSwiper } from "./secao-depoimento-swiper.js";
 import { VideoModal } from "./video-modal.js";
 import { initEmpreendimentos } from "./empreendimentos.js";
 import "./forms-select-estados-municipios.js";
+import { initFullCarrossel } from "./full-carrossel.js";
+import { initFichaTecnica } from "./ficha-tecnica.js";
+import { initPlantasSwiper } from "./swiper-plantas.js";
+import { initTimelineSwiper } from "./timeline-swipper.js";
+import { initEsgSwiper } from "./swiper-esg.js";
 
 // Inicializa os componentes
 document.addEventListener("DOMContentLoaded", () => {
@@ -37,4 +42,11 @@ document.addEventListener("DOMContentLoaded", () => {
   VideoModal.init();
   initEmpreendimentos();
   initDestaquesSwiper();
+  initFullCarrossel();
+  initFichaTecnica();
+  initPlantasSwiper();
+  initTimelineSwiper();
+  initEsgSwiper();
+  // Binding global do Fancybox
+  Fancybox.bind("[data-fancybox]", {});
 });

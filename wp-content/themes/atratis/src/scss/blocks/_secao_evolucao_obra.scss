@@ -1,0 +1,206 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+.secao-evolucao-obra {
+  @include section-padding;
+  background-color: $secondary-color; // Fallback
+
+  &__header {
+    margin-bottom: $spacing-2xl;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__subtitulo {
+    display: block;
+    color: $primary-color;
+    font-family: $font-heading;
+    font-size: 18px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  &__titulo {
+    color: $background-color;
+    font-family: $font-heading;
+    font-size: 2.375rem;
+    font-weight: 700;
+
+    @include mobile {
+      font-size: 2rem;
+    }
+  }
+
+  // Coluna Esquerda
+  &__total-card {
+    background-color: $background-color;
+    border-radius: $radius-xl;
+    padding: $spacing-lg;
+    text-align: center;
+    box-shadow: $shadow-md;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__circle-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 12px auto;
+
+    @include mobile {
+      width: 150px;
+      height: 150px;
+    }
+  }
+
+  &__circular-chart {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    max-height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .circle-bg {
+    fill: none;
+    stroke: #e6e6e6;
+    stroke-width: 3.8;
+  }
+
+  .circle {
+    fill: none;
+    stroke: $primary-color;
+    stroke-width: 3.8;
+    stroke-linecap: round;
+    transition: stroke-dasharray 1s ease-out;
+  }
+
+  &__circle-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  &__circle-value {
+    font-family: $font-heading;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: $secondary-color;
+
+    @include mobile {
+      font-size: 2rem;
+    }
+  }
+
+  &__total-title {
+    font-family: $font-heading;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $secondary-color;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__total-date {
+    font-family: $font-primary;
+    font-size: 1rem;
+    color: $text-color;
+    margin-bottom: 0;
+  }
+
+  // Coluna Direita - Etapas
+  &__etapa-card {
+    background-color: $background-color;
+    border-radius: $radius-lg;
+    padding: 14px 20px 19px; // Padding adjusted to appear sleeker match the Figma
+    box-shadow: $shadow-sm;
+    height: 100%;
+    @include hover-lift(-2px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__etapa-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-sm; // reduced gap between text and progress bar
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__etapa-nome {
+    font-family: $font-heading;
+    font-size: 20px;
+    font-weight: 700;
+    color: $secondary-color;
+    margin: 0;
+  }
+
+  &__etapa-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    @include mobile {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+
+  &__icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform $transition-fast;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    svg {
+      max-width: 20px;
+      height: auto;
+    }
+  }
+
+  &__etapa-separator {
+    color: #cecece;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  &__etapa-percentual {
+    font-family: $font-primary;
+    font-size: 1rem;
+    color: $text-color;
+  }
+
+  &__progress-bar {
+    background-color: #e6e6e6; // slightly darker grey for better contrast
+    height: 12px;
+    border-radius: $radius-pill;
+    overflow: hidden;
+  }
+
+  &__progress-fill {
+    background-color: $primary-color;
+    height: 100%;
+    border-radius: $radius-pill;
+    transition: width 1s ease-in-out;
+  }
+}

@@ -1,0 +1,227 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+// Definição da animação de balanço
+@keyframes wiggle {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(8deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.secao-oferta {
+  padding: rem(80) 0;
+
+  &__grid {
+    display: flex;
+    justify-content: space-between;
+    gap: rem(40);
+
+    @media (max-width: 962px) {
+      flex-direction: column;
+      text-align: center;
+      align-items: center; // Centraliza os blocos no meio da tela
+    }
+  }
+
+  &__content {
+    flex: 1;
+    display: flex; // Adicionado para alinhar corretamente
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    @media (max-width: 962px) {
+      align-items: center; // Centraliza subtítulo e título no tablet/mobile
+      max-width: 100%;
+    }
+  }
+
+  &__subtitle {
+    font-size: rem(18);
+    color: $secondary-color;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    display: block;
+    margin-bottom: rem(3);
+  }
+
+  &__title {
+    font-size: rem(38);
+    color: $secondary-color;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: rem(30);
+    max-width: rem(360);
+
+    @media (max-width: 962px) {
+      max-width: 100%; // Deixa o título fluir melhor no centro
+    }
+
+    @include mobile {
+      font-size: rem(32);
+    }
+  }
+
+  &__features {
+    display: flex;
+    gap: rem(65);
+    @media (max-width: 962px) {
+      justify-content: center; // Garante que os itens fiquem centralizados
+      margin-bottom: rem(20);
+    }
+
+    @include mobile {
+      flex-direction: column;
+      gap: rem(30);
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: rem(15);
+    text-align: left;
+    transition: 0.3s;
+
+    // Trigger da animação no HOVER do item
+    &:hover {
+      .secao-oferta__icon-box svg {
+        animation: wiggle 0.5s ease-in-out;
+      }
+    }
+  }
+
+  &__icon-box {
+    width: rem(52);
+    height: rem(52);
+    background-color: #f0f5cd;
+    border-radius: rem(4); // Pequeno arredondamento conforme imagem
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; // Não deixa a caixa esmagar
+
+    svg {
+      width: rem(30); // Garante o tamanho do SVG dentro da caixa
+      height: auto;
+      transition: transform 0.8s ease;
+      transform-origin: center;
+      display: block;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+
+    svg {
+      transition: 0.3s ease;
+      transform-origin: center; // Garante que o balanço seja centralizado
+      display: block;
+    }
+  }
+
+  &__text {
+    h4 {
+      font-size: rem(25);
+      color: $secondary-color;
+      font-weight: 700;
+      margin-bottom: rem(4);
+    }
+    p {
+      font-size: rem(16);
+      color: #484d51;
+    }
+  }
+
+  // CARD DA DIREITA
+  &__card-area {
+    flex: 0 0 rem(480);
+    @media (max-width: 962px) {
+      flex: none;
+      width: 100%;
+      max-width: rem(
+        550
+      ); // Impede que o card fique "gigante" e esticado no tablet
+      margin: 0 auto; // Centraliza o card na seção
+    }
+
+    @include mobile {
+      max-width: 100%;
+    }
+  }
+
+  .offer-card {
+    background: #f3f5f9;
+    padding: rem(28) rem(50);
+    border-radius: rem(30);
+    border: 1px solid #c9c9c9;
+
+    @media (max-width: 962px) {
+      padding: rem(30); // Diminui um pouco o padding interno no tablet
+    }
+
+    &__group {
+      p {
+        font-size: rem(16);
+        color: $secondary-color;
+        margin-bottom: rem(8);
+      }
+      h3 {
+        font-size: rem(35);
+        color: $secondary-color;
+        font-weight: 800;
+        margin: 0;
+        @include mobile {
+          font-size: rem(28);
+        }
+      }
+    }
+
+    &__divider {
+      height: 1px;
+      background: #cbd5e0;
+      margin: rem(25) 0;
+    }
+
+    &__btn {
+      background: $primary-color;
+      color: $secondary-color;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: rem(15);
+      padding: rem(11) rem(36);
+      border-radius: rem(20) 0;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: rem(18);
+      margin-top: rem(20);
+      transition: 0.3s;
+
+      svg {
+        transition: transform 0.3s;
+      }
+
+      &:hover {
+        background: darken(#42ce02, 5%);
+        svg {
+          transform: translateX(8px);
+        }
+      }
+    }
+  }
+}

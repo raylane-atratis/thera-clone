@@ -8,6 +8,7 @@
 @use "base/reset";
 @use "base/accessibility";
 @use "base/animations";
+@use "base/scrollbar";
 
 // 2. Layout (Estruturas Globais)
 @use "layout/header";
@@ -30,6 +31,7 @@
 @use "components/card_materiais_gratuitos";
 @use "components/content-card-imprensa";
 @use "components/card_nossas_lojas";
+@use "components/canal-vendas";
 
 // 4. Blocos (ACF Flexible Content)
 // Sempre que criar um bloco novo, importe aqui

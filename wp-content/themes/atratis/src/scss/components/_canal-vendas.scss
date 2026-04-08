@@ -1,0 +1,122 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+/* ============================================================
+   COMPONENTE: Canal de Vendas — Barra Lateral Fixa
+   ============================================================ */
+
+.canal-vendas {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) translateX(100%); // Escondido fora da tela
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: $secondary-color;
+  border-radius: rem(20) 0 0 rem(20);
+  padding: rem(20) rem(12);
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity 0.4s ease,
+              visibility 0.4s ease;
+
+  // Classe ativada via JS após o banner
+  &.is-visible {
+    transform: translateY(-50%) translateX(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  // Header "Canal de vendas"
+  &__header {
+    text-align: center;
+    color: #fff;
+    margin-bottom: rem(18);
+    line-height: 1.2;
+
+    strong {
+      display: block;
+      font-family: $font-heading;
+      font-size: 20px;
+      font-weight: 700;
+      max-width: 111px;
+    }
+  }
+
+  // Nav container
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: rem(16);
+  }
+
+  // Cada item de contato
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: rem(6);
+    text-decoration: none;
+    color: #fff;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  // Ícone SVG
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: rem(28);
+      height: rem(28);
+      transition: filter 0.3s ease;
+    }
+  }
+
+  // Label texto
+  &__label {
+    font-family: $font-primary;
+    font-size: rem(14);
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.3;
+    color: #fff;
+  }
+
+  // ─── RESPONSIVO MOBILE ───
+  @include mobile {
+    padding: rem(12) rem(8);
+    border-radius: rem(14) 0 0 rem(14);
+
+    &__header {
+      margin-bottom: rem(12);
+
+      span {
+        font-size: rem(11);
+      }
+
+      strong {
+        font-size: rem(14);
+      }
+    }
+
+    &__icon svg {
+      width: rem(22);
+      height: rem(22);
+    }
+
+    &__label {
+      font-size: rem(10);
+    }
+  }
+}

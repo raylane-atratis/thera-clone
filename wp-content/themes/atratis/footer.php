@@ -5,6 +5,8 @@
 
 $logo_rodape    = get_field('logo_rodape', 'option');
 $lista_de_redes = get_field('lista_de_redes', 'option');
+
+$lista_de_links = get_field('lista_de_links', 'option');
 ?>
 
 </main><!-- #main-content -->
@@ -156,6 +158,27 @@ $lista_de_redes = get_field('lista_de_redes', 'option');
 	</div>
 
 </footer>
+
+<!-- ===== Barra Lateral Fixa: Canal de Vendas ===== -->
+<aside class="canal-vendas" aria-label="Canal de vendas">
+	<div class="canal-vendas__header">
+		
+		<strong>Canal de vendas</strong>
+	</div>
+
+	<nav class="canal-vendas__nav">
+
+		<?php foreach($lista_de_links as $item): ?>
+		<a href="<?php echo $item['link']; ?>" target="_blank" rel="noopener noreferrer" class="canal-vendas__item" aria-label="WhatsApp">
+			<span class="canal-vendas__icon">
+				<?php echo $item['svg']; ?>
+			</span>
+			<span class="canal-vendas__label"><?php echo $item['titulo']; ?></span>
+		</a>
+		<?php endforeach; ?>
+
+	</nav>
+</aside>
 
 <?php wp_footer(); ?>
 

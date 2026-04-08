@@ -185,13 +185,14 @@
   .msg-vazio {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 60px 0;
+    padding: 60px 20px;
     color: $text-color;
     font-family: $font-primary;
     font-size: 18px;
     background: #fff;
     border-radius: 12px;
     border: 1px dashed #ccc;
+    margin: 0 auto;
   }
 
   // ─── CARDS DE IMÓVEIS (RENDERIZADOS VIA JS) ───
@@ -216,8 +217,8 @@
       }
     }
 
-    &:hover &__imagem img {
-      transform: scale(1.05);
+    &:hover .card-imovel__imagem img {
+      transform: scale(1.1);
     }
 
     &__badge {

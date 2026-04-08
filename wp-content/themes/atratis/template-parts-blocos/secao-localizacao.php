@@ -6,6 +6,7 @@
 include 'conf_gerais.php';
 
 $mapa_img    = get_sub_field('mapa_imagem');
+$mapa_link    = get_sub_field('mapa_link');
 $subtitulo   = get_sub_field('subtitulo_local');
 $titulo      = get_sub_field('titulo_local');
 $descricao   = get_sub_field('descricao_local');
@@ -19,7 +20,13 @@ $id = 'localizacao-' . (isset($block['id']) ? $block['id'] : uniqid());
         <div class="secao-localizacao__card">
             <div class="secao-localizacao__map">
                 <?php if ($mapa_img): ?>
-                    <img src="<?php echo esc_url($mapa_img['url'] ?? $mapa_img); ?>" alt="Mapa de Localização">
+                    <?php if ($mapa_link): ?>
+                        <a href="<?php echo esc_url($mapa_link); ?>" target="_blank" rel="noopener noreferrer" class="link-mapa">
+                    <?php endif; ?>
+                        <img src="<?php echo esc_url($mapa_img['url'] ?? $mapa_img); ?>" alt="Mapa de Localização">
+                    <?php if ($mapa_link): ?>
+                        </a>
+                    <?php endif; ?>
                 <?php endif; ?>
             </div>
 

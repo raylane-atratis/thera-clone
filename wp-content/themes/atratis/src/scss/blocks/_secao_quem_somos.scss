@@ -228,7 +228,7 @@
   // ─── VIDEO THUMBNAIL (Mobile only) ───
   &__video-thumb {
     position: relative;
-    margin: 30px 0 0;
+    margin: 30px 0 20px;
     border-radius: 16px;
     overflow: hidden;
     display: flex;
@@ -267,10 +267,14 @@
     .secao-quem-somos__texto-video {
       position: absolute;
       bottom: 20px;
-      left: 50%;
+      left: 45%;
       transform: translateX(-50%);
       z-index: 2;
       white-space: nowrap;
+
+      @media (max-width: 440px) {
+        left: 40%;
+      }
     }
   }
 

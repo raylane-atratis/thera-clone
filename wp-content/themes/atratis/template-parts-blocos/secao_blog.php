@@ -59,7 +59,7 @@ $blog_query = new WP_Query($args);
         // Usa link do ACF se houver, ou a página da categoria "conteudo" / fallback
         $cat_conteudo = get_category_by_slug('blog');
         $url_todas = $link ? $link['url'] : ($cat_conteudo ? get_category_link($cat_conteudo->term_id) : home_url('/conteudo/'));
-        $titulo_todas = $link ? $link['title'] : 'Ver todas as novidades';
+        $titulo_todas = $link ? $link['title'] : 'Confira todas as novidades';
         $target_todas = ($link && !empty($link['target'])) ? 'target="_blank" rel="noopener noreferrer"' : '';
         ?>
         <div class="secao-blog__cta">

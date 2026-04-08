@@ -176,14 +176,15 @@
 
     &__group {
       p {
-        font-size: rem(16);
+        font-size: rem(18);
         color: $secondary-color;
         margin-bottom: rem(8);
       }
       h3 {
         font-size: rem(35);
         color: $secondary-color;
-        font-weight: 800;
+        font-family: $font-primary;
+        font-weight: 700;
         margin: 0;
         @include mobile {
           font-size: rem(28);

@@ -113,6 +113,9 @@ endif;
         elseif (get_row_layout() == 'secao_ods' && get_sub_field('exibir')):
             get_template_part('template-parts-blocos/secao_ods');
 
+        elseif (get_row_layout() == 'secao_imagem' && get_sub_field('exibir')):
+            get_template_part('template-parts-blocos/secao_imagem');
+
         endif;
 
 ?>

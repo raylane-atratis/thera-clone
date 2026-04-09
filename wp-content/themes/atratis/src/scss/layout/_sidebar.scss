@@ -291,4 +291,28 @@ $sidebar-bullet: #687078;
       }
     }
   }
+
+  // --- 4. Cards CTA (Podcast Sidebar — Spotify / YouTube) ---
+  &__cta-card {
+    a {
+      display: block;
+      border-radius: $radius-lg;
+      overflow: hidden;
+      transition:
+        transform $transition-base,
+        box-shadow $transition-base;
+
+      &:hover,
+      &:focus-visible {
+        transform: translateY(-4px);
+      }
+    }
+  }
+
+  &__cta-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: $radius-lg;
+  }
 }

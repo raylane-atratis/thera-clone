@@ -266,6 +266,10 @@ function atratis_scripts()
 		// MODO DESENVOLVIMENTO (HMR Ativo)
 		wp_enqueue_script('vite-client', $vite_server . '/@vite/client', array(), null, true);
 		wp_enqueue_script('atratis-main', $vite_server . '/src/js/main.js', array(), null, true);
+		
+		wp_localize_script('atratis-main', 'atratisData', array(
+			'themeUrl' => get_template_directory_uri()
+		));
 
 		// Injeta type="module" para os scripts do Vite
 		add_filter('script_loader_tag', function ($tag, $handle, $src) {
@@ -281,8 +285,12 @@ function atratis_scripts()
 		$css_file_path = get_template_directory() . '/assets/css/all.css';
 
 		if (file_exists($css_file_path)) {
-			wp_enqueue_style('atratis-main', get_template_directory_uri() . '/assets/css/all.css', array(), filemtime($css_file_path));
-			wp_enqueue_script('atratis-script', get_template_directory_uri() . '/assets/js/script.min.js', array(), filemtime(get_template_directory() . '/assets/js/script.min.js'), true);
+			wp_enqueue_style('atratis-main', get_template_directory_uri() . '/assets/css/all.css', array(), filemtime($css_file_path) . '-v2');
+			wp_enqueue_script('atratis-script', get_template_directory_uri() . '/assets/js/script.min.js', array(), filemtime(get_template_directory() . '/assets/js/script.min.js') . '-v2', true);
+			
+			wp_localize_script('atratis-script', 'atratisData', array(
+				'themeUrl' => get_template_directory_uri()
+			));
 		}
 		else {
 			wp_enqueue_style('atratis-style', get_stylesheet_uri());

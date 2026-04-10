@@ -204,10 +204,22 @@
 
     &__imagem {
       position: relative;
+      display: block; // Adicionado pois agora é a(tag link)
       width: 100%;
       height: 380px;
       border-radius: 20px;
       overflow: hidden;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.4); // Efeito escurecer no overlay
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        z-index: 1;
+        pointer-events: none;
+      }
 
       img {
         width: 100%;
@@ -219,6 +231,10 @@
 
     &:hover .card-imovel__imagem img {
       transform: scale(1.1);
+    }
+    
+    &:hover .card-imovel__imagem::after {
+      opacity: 1; // Aplica o filtro escuro no hover
     }
 
     &__badge {
@@ -478,17 +494,17 @@
     gap: 30px;
     width: 100%;
 
-    @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+
+    @media (max-width: 1200px) {
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
 
-    @include mobile {
+    @media (max-width: 768px) {
       grid-template-columns: 1fr;
       gap: 24px;
     }
-
-    grid-template-columns: repeat(3, 1fr);
   }
 
   // Paginação numérica (Archive)

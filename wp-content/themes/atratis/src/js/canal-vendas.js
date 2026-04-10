@@ -6,6 +6,15 @@ export function initCanalVendas() {
   const sidebar = document.querySelector(".canal-vendas");
   if (!sidebar) return;
 
+  // Lógica para minimizar/maximizar no mobile
+  // Fica aqui no topo para garantir que funcione em todas as páginas (mesmo as sem banner)
+  const toggleBtn = sidebar.querySelector(".canal-vendas__toggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("is-minimized");
+    });
+  }
+
   // Detecta o banner (pode ser .banner-section ou .page-banner)
   const banner =
     document.querySelector(".banner-section") ||
@@ -36,12 +45,4 @@ export function initCanalVendas() {
   );
 
   observer.observe(banner);
-
-  // Lógica para minimizar/maximizar no mobile
-  const toggleBtn = sidebar.querySelector(".canal-vendas__toggle");
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      sidebar.classList.toggle("is-minimized");
-    });
-  }
 }

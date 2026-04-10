@@ -57,10 +57,10 @@ export function initEmpreendimentos() {
 
     return `
       <div class="card-imovel">
-          <div class="card-imovel__imagem">
+          <a href="${imovel.link}" class="card-imovel__imagem" aria-label="Ver detalhes de ${imovel.titulo}">
               ${badgeHtml}
               <img src="${imovel.imagem}" alt="${imovel.titulo}" loading="lazy">
-          </div>
+          </a>
           <div class="card-imovel__conteudo">
               <h3 class="card-imovel__titulo">${imovel.titulo}</h3>
               <p class="card-imovel__local">
@@ -235,10 +235,10 @@ export function initEmpreendimentos() {
 
   // 4. Lógica de Filtragem
   function aplicarFiltros() {
-    const est = selEstado.value;
-    const cid = selCidade.value;
-    const bai = selBairro.value;
-    const stg = selEstagio.value;
+    const est = selEstado ? selEstado.value : "todos";
+    const cid = selCidade ? selCidade.value : "todos";
+    const bai = selBairro ? selBairro.value : "todos";
+    const stg = selEstagio ? selEstagio.value : "todos";
 
     const resultados = imoveisData.filter((imovel) => {
       let passaEstado = est === "todos" || imovel.estado === est;

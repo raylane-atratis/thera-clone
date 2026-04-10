@@ -6,10 +6,12 @@
 
   let cidadesData = null;
 
+  // URL dinâmica para não quebrar em produção / subdiretórios
+  const themeUrl = typeof atratisData !== "undefined" ? atratisData.themeUrl : "";
+  const jsonUrl = themeUrl ? themeUrl + "/assets/json/municipios.json" : "http://localhost/victa/wp-content/themes/atratis/assets/json/municipios.json";
+
   // 🔥 CARREGA JSON UMA VEZ — Observer só inicia após dados prontos
-  fetch(
-    "http://localhost/victa/wp-content/themes/atratis/assets/json/municipios.json",
-  )
+  fetch(jsonUrl)
     .then((r) => r.json())
     .then((cidades) => {
       cidadesData = cidades;

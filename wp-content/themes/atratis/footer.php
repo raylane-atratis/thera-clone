@@ -159,9 +159,13 @@ $lista_de_links = get_field('lista_de_links', 'option');
 </footer>
 
 <!-- ===== Barra Lateral Fixa: Canal de Vendas ===== -->
-<aside class="canal-vendas" aria-label="Canal de vendas" style="display: none;">
+<aside class="canal-vendas" aria-label="Canal de vendas">
+	
+    <button class="canal-vendas__toggle" aria-label="Minimizar canal de vendas">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </button>
+
 	<div class="canal-vendas__header">
-		
 		<strong>Canal de vendas</strong>
 	</div>
 

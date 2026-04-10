@@ -36,4 +36,12 @@ export function initCanalVendas() {
   );
 
   observer.observe(banner);
+
+  // Lógica para minimizar/maximizar no mobile
+  const toggleBtn = sidebar.querySelector(".canal-vendas__toggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("is-minimized");
+    });
+  }
 }

@@ -11,6 +11,10 @@
     padding: 60px 0 40px;
     border-top: 1px solid #e8e8e8;
 
+    .container {
+      position: relative;
+    }
+
     @include mobile {
       padding: 40px 0 30px;
     }
@@ -93,19 +97,24 @@
   // ===== Decoração SVG =====
   .footer-decoration {
     position: absolute;
-    right: -50px;
+    // O menu ocupa exatamente 3 colunas de 4 possíveis no Bootstrap (75%)
+    // Posicionamos o SVG no começo do último quarto da tela
+    left: 75%;
     top: 50%;
     transform: translateY(-50%);
     pointer-events: none;
     z-index: 0;
 
     img {
-      max-width: 670px;
+      width: 670px; // Tamanho fixo original, ele nunca vai encolher
+      max-width: none;
       height: auto;
       opacity: 1;
+      display: block;
     }
 
-    @media (max-width: #{$desktop - 1px}) {
+    // Abaixo de 992px - oculto pedido
+    @media (max-width: 991px) {
       display: none;
     }
   }

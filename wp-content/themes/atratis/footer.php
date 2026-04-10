@@ -19,7 +19,7 @@ $lista_de_links = get_field('lista_de_links', 'option');
 
 			<!-- Linha 1: Sobre | Conteúdo | Contatos -->
 			<div class="row footer-row">
-				<div class="col-lg-2 col-md-4 col-12 footer-col">
+				<div class="col-lg-3 col-md-4 col-12 footer-col">
 					<strong class="footer-title">Sobre a Victa</strong>
 					<?php 
 					wp_nav_menu( array( 
@@ -31,7 +31,7 @@ $lista_de_links = get_field('lista_de_links', 'option');
 					?>
 				</div>
 
-				<div class="col-lg-2 col-md-4 col-12 footer-col">
+				<div class="col-lg-3 col-md-4 col-12 footer-col">
 					<strong class="footer-title">Conteúdo</strong>
 					<?php 
 					wp_nav_menu( array( 
@@ -43,7 +43,7 @@ $lista_de_links = get_field('lista_de_links', 'option');
 					?>
 				</div>
 
-				<div class="col-lg-2 col-md-4 col-12 footer-col">
+				<div class="col-lg-3 col-md-4 col-12 footer-col">
 					<strong class="footer-title">Contatos</strong>
 					<?php 
 					wp_nav_menu( array( 
@@ -58,7 +58,7 @@ $lista_de_links = get_field('lista_de_links', 'option');
 
 			<!-- Linha 2: Cliente | Transparência | Encontre seu apê -->
 			<div class="row footer-row">
-				<div class="col-lg-2 col-md-4 col-12 footer-col">
+				<div class="col-lg-3 col-md-4 col-12 footer-col">
 					<strong class="footer-title">Cliente</strong>
 					<?php 
 					wp_nav_menu( array( 
@@ -70,7 +70,7 @@ $lista_de_links = get_field('lista_de_links', 'option');
 					?>
 				</div>
 
-				<div class="col-lg-2 col-md-4 col-12 footer-col">
+				<div class="col-lg-3 col-md-4 col-12 footer-col">
 					<strong class="footer-title">Transparência</strong>
 					<?php 
 					wp_nav_menu( array( 
@@ -82,7 +82,7 @@ $lista_de_links = get_field('lista_de_links', 'option');
 					?>
 				</div>
 
-				<div class="col-lg-2 col-md-4 col-12 footer-col">
+				<div class="col-lg-3 col-md-4 col-12 footer-col">
 					<strong class="footer-title">Encontre seu apê</strong>
 					<?php 
 					wp_nav_menu( array( 
@@ -95,11 +95,10 @@ $lista_de_links = get_field('lista_de_links', 'option');
 				</div>
 			</div>
 
-		</div>
-
 		<!-- Decoração SVG -->
-		<div class="footer-decoration" aria-hidden="true">
-			<img src="<?php echo esc_url(get_template_directory_uri()); ?>/public/images/svg-footer.svg" alt="" loading="lazy" width="685" height="636">
+			<div class="footer-decoration" aria-hidden="true">
+				<img src="<?php echo esc_url(get_template_directory_uri()); ?>/public/images/svg-footer.svg" alt="" loading="lazy" width="685" height="636">
+			</div>
 		</div>
 	</div>
 
@@ -160,7 +159,7 @@ $lista_de_links = get_field('lista_de_links', 'option');
 </footer>
 
 <!-- ===== Barra Lateral Fixa: Canal de Vendas ===== -->
-<aside class="canal-vendas" aria-label="Canal de vendas">
+<aside class="canal-vendas" aria-label="Canal de vendas" style="display: none;">
 	<div class="canal-vendas__header">
 		
 		<strong>Canal de vendas</strong>

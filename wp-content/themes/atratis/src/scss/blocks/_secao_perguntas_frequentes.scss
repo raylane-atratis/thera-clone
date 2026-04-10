@@ -147,6 +147,7 @@
     strong {
       color: $text-color-dark;
       font-weight: 700;
+      margin-left: -6px;
     }
 
     svg {
@@ -155,8 +156,18 @@
       flex-shrink: 0;
     }
 
-    &:hover strong {
+    & p {
+      margin-bottom: 0;
+      display: flex;
+      gap: 10px;
+    }
+
+    & p:hover {
       text-decoration: underline;
+    }
+
+    & svg:hover {
+      text-decoration: none;
     }
   }
 

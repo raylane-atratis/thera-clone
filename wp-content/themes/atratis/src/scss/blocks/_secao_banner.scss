@@ -12,7 +12,6 @@
   background-repeat: no-repeat;
   display: flex;
   align-items: center;
-  min-height: 500px;
 
   // --- Lógica de Visibilidade (Breakpoint 992px) ---
   &--desktop {
@@ -37,17 +36,30 @@
     align-items: flex-start;
 
     @media (max-width: 991px) {
-      align-items: center;
+      text-align: left;
+      padding: 0 15px;
       width: 100%;
     }
+  }
+
+  &__subtitulo-acima {
+    font-family: $font-heading;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: rem(4);
+    color: #42ce02;
+    letter-spacing: rem(3.24);
+    text-transform: uppercase;
   }
 
   &__titulo {
     font-family: $font-heading;
     font-size: 48px;
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1.2;
     margin-bottom: 20px;
+    max-width: rem(530);
 
     &--branco {
       color: #ffffff;
@@ -61,7 +73,7 @@
     }
 
     @include mobile {
-      font-size: 32px;
+      font-size: 40px;
     }
   }
 

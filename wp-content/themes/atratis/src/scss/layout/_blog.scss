@@ -4,5 +4,12 @@
 .category {
   .page-content {
     padding: $spacing-2xl 0;
+
+    .blog-text {
+      font-size: rem(20px);
+      line-height: rem(22px);
+      margin-top: rem(20);
+      color: $secondary-color;
+    }
   }
 }

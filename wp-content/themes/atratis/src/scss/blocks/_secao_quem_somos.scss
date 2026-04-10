@@ -94,8 +94,8 @@
     @include desktop {
       position: absolute;
       top: 0;
-      left: 0;
-      width: 100%;
+      left: 50%;
+      width: 50%;
       height: 100%;
       z-index: 0;
     }
@@ -297,38 +297,58 @@
   }
 
   &__paly-btn {
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.35);
-    border: 2px solid rgba(255, 255, 255, 0.6);
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
     cursor: pointer;
-    backdrop-filter: blur(6px);
-    transition: all 0.3s ease;
+    outline: none;
+    padding: 0;
 
-    &:hover {
-      background-color: rgba(0, 0, 0, 0.55);
-      border-color: rgba(255, 255, 255, 0.9);
-      transform: scale(1.08);
+    backdrop-filter: blur(10px);
+
+    // Força o uso da GPU para evitar que o ícone suma ou trema
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    will-change: transform, filter;
+
+    transition:
+      transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      filter 0.3s ease;
+
+    @media (max-width: 992px) {
+      width: 25px;
+      height: 25px;
     }
 
     svg {
-      width: 28px;
-      height: 28px;
-      margin-left: 4px;
+      width: 75px;
+      height: 75px;
+      display: block;
+      pointer-events: none; // O mouse ignora o SVG e foca no botão
     }
 
     @include desktop {
-      width: 75px;
-      height: 75px;
-
       svg {
-        width: 34px;
-        height: 34px;
+        width: 95px;
+        height: 95px;
+      }
+
+      &:hover {
+        transform: scale(1.12) translateZ(0); // translateZ(0) reforça a camada 3D
+
+        path {
+          fill: #fff;
+        }
+      }
+
+      &:active {
+        transform: scale(0.95);
+        transition: transform 0.1s ease; // Clique mais rápido que o hover
       }
     }
   }
@@ -336,7 +356,7 @@
   &__texto-video {
     color: #fff;
     font-family: $font-primary;
-    font-size: 14px;
+    font-size: 16px;
     text-align: center;
     max-width: 160px;
     line-height: 1.3;

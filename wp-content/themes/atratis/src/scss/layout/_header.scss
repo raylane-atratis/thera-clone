@@ -147,8 +147,8 @@
     .menu-list {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 1rem;
+      align-items: flex-start;
+      gap: 0;
       margin: 0 0 40px;
       padding: 0;
       list-style: none;
@@ -159,9 +159,13 @@
         text-align: center;
         opacity: 0; // Para a animação de entrada
 
+        @media (max-width: 992px) {
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
         a {
           display: inline-block;
-          padding: 15px 20px;
+          padding: 20px 0;
           font-family: $font-primary;
           font-weight: 400;
           font-size: 1rem;
@@ -171,23 +175,44 @@
           letter-spacing: 1.5px;
           transition: color 0.3s ease;
 
+          @media (max-width: 992px) {
+            color: $text-color;
+          }
+
           &:hover {
             color: $primary-color;
           }
         }
         @media (max-width: 992px) {
+          &.current-menu-ancestor,
+          &.current-menu-parent {
+            > a {
+              color: #003314 !important; // Cor de destaque (ou a cor que você definiu para o ativo)
+              font-weight: 700 !important;
+
+              &::after {
+                border-color: #003314 !important;
+              }
+            }
+          } 
           &.current-menu-item,
           &.active {
             a {
-              color: $primary-color;
-              font-weight: 600;
+              color: $secondary-color; // Mantém branco ou usa o seu $primary-color
+              font-weight: 700;
+              position: relative;
+              padding-left: 15px; // Abre espaço para a barra
 
-              // Cria uma barrinha vertical antes do texto
               &::before {
-                content: "|";
-                margin-right: 10px;
-                color: $secondary-color;
-                font-weight: 900;
+                content: ""; // Remove o "|"
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 4px; // Largura da barrinha
+                height: 20px; // Altura da barrinha
+                background-color: $primary-color; // O verde neon
+                border-radius: 2px; // Deixa os cantos arredondados
               }
             }
           }
@@ -229,7 +254,7 @@
 
       .mobile-social {
         display: grid;
-        grid-template-columns: repeat(6, 1fr); // Base 6 para 3 e 2
+        grid-template-columns: repeat(auto-fit, minmax(45px, 1fr));
         gap: 20px;
         width: 100%;
         max-width: 250px; // Mantém os ícones agrupados ao centro
@@ -239,16 +264,6 @@
         li {
           display: flex;
           justify-content: center;
-
-          // Lógica 3 em cima
-          &:nth-child(-n + 3) {
-            grid-column: span 2;
-          }
-
-          // Lógica 2 embaixo
-          &:nth-child(n + 4) {
-            grid-column: span 3;
-          }
 
           a {
             width: 45px;
@@ -260,8 +275,12 @@
             svg {
               width: 24px;
               height: 24px;
-              fill: $text-color; // Cor única para elegância
+              fill: $secondary-color !important;
               transition: fill 0.3s;
+
+              path {
+                fill: $secondary-color !important;
+              }
             }
 
             &:hover svg {

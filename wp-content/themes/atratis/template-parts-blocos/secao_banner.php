@@ -10,9 +10,12 @@ $banner_desktop = get_sub_field('banner_desktop');
 $banner_mobile  = get_sub_field('banner_mobile');
 $titulo         = get_sub_field('titulo');
 $subtitulo      = get_sub_field('subtitulo');
+$descricao      = get_sub_field('descricao');
 
 $cor_titulo     = get_sub_field('cor_titulo') ?: 'branco';    // branco | verde
 $cor_subtitulo  = get_sub_field('cor_subtitulo') ?: 'verde';   // branco | verde
+
+$altura_banner  = get_sub_field('altura_banner') ?: '350px';
 
 $btn            = get_sub_field('btn_banner');
 $classe_extra   = get_sub_field('classe');
@@ -30,20 +33,26 @@ if ($cor_subtitulo === 'branco') {
 ?>
 
 <section class="secao-banner secao-banner--desktop <?php echo esc_attr($classe_extra); ?>" 
-         style="<?php echo esc_attr($geraisCSS); ?> <?php echo $banner_desktop ? "background-image: url('{$banner_desktop['url']}');" : ""; ?>">
+         style="<?php echo esc_attr($geraisCSS); ?> <?php echo $banner_desktop ? "background-image: url('{$banner_desktop['url']}');" : ""; ?> <?php echo $altura_banner ? "height: {$altura_banner};" : ""; ?>">
     <div class="container">
         <div class="row">
             <div class="col-lg-7">
                 <div class="secao-banner__content">
+                    <?php if ($subtitulo) : ?>
+                        <p class="secao-banner__subtitulo-acima">
+                            <?php echo wp_kses_post($subtitulo); ?>
+                        </p>
+                    <?php endif; ?>
+
                     <?php if ($titulo) : ?>
                         <h1 class="secao-banner__titulo <?php echo $classe_cor_titulo; ?>">
                             <?php echo wp_kses_post($titulo); ?>
                         </h1>
                     <?php endif; ?>
 
-                    <?php if ($subtitulo) : ?>
+                    <?php if ($descricao) : ?>
                         <p class="secao-banner__subtitulo <?php echo $classe_cor_sub; ?>">
-                            <?php echo esc_html($subtitulo); ?>
+                            <?php echo esc_html($descricao); ?>
                         </p>
                     <?php endif; ?>
 
@@ -62,20 +71,27 @@ if ($cor_subtitulo === 'branco') {
 </section>
 
 <section class="secao-banner secao-banner--mobile <?php echo esc_attr($classe_extra); ?>" 
-         style="<?php echo esc_attr($geraisCSS); ?> <?php echo $banner_mobile ? "background-image: url('{$banner_mobile['url']}');" : ""; ?>">
+         style="<?php echo esc_attr($geraisCSS); ?> <?php if($banner_mobile) echo "background-image: url('{$banner_mobile['url']}');"; else echo "background-image: url('{$banner_desktop['url']}');"; ?> <?php echo $altura_banner ? "height: {$altura_banner};" : ""; ?>">
     <div class="container">
         <div class="row">
             <div class="col-12">
                 <div class="secao-banner__content">
+
+                    <?php if ($subtitulo) : ?>
+                        <p class="secao-banner__subtitulo-acima">
+                            <?php echo wp_kses_post($subtitulo); ?>
+                        </p>
+                    <?php endif; ?>
+
                     <?php if ($titulo) : ?>
                         <h1 class="secao-banner__titulo <?php echo $classe_cor_titulo; ?>">
                             <?php echo wp_kses_post($titulo); ?>
                         </h1>
                     <?php endif; ?>
 
-                    <?php if ($subtitulo) : ?>
+                    <?php if ($descricao) : ?>
                         <p class="secao-banner__subtitulo <?php echo $classe_cor_sub; ?>">
-                            <?php echo esc_html($subtitulo); ?>
+                            <?php echo esc_html($descricao); ?>
                         </p>
                     <?php endif; ?>
 

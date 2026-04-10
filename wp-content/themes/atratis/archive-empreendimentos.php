@@ -44,7 +44,7 @@ $estagios = get_terms(array('taxonomy' => 'estagio_obra', 'hide_empty' => true))
                 <div class="secao-empreendimentos__filtros-grupo">
 
                     <!-- Select: Estado -->
-                    <div class="custom-select-wrapper">
+                    <!-- <div class="custom-select-wrapper">
                         <select id="filtro-estado" class="custom-select" aria-label="Filtrar por Estado">
                             <option value="todos">Estado</option>
                             <?php foreach ($estados as $term): ?>
@@ -52,7 +52,7 @@ $estagios = get_terms(array('taxonomy' => 'estagio_obra', 'hide_empty' => true))
                             <?php
 endforeach; ?>
                         </select>
-                    </div>
+                    </div> -->
 
                     <!-- Select: Cidade -->
                     <div class="custom-select-wrapper">

@@ -12,7 +12,7 @@ include 'conf_gerais.php';
 // 2. Campos Específicos do Bloco
 $subtitulo = get_sub_field('subtitulo');
 $titulo = get_sub_field('titulo');
-$porcentagem_total = get_sub_field('porcentagem_total') ?: '32';
+$porcentagem_total = get_sub_field('porcentagem_concluida') ?: '32';
 $texto_entrega = get_sub_field('texto_entrega');
 $previsao = get_sub_field('previsao_de_entrega');
 

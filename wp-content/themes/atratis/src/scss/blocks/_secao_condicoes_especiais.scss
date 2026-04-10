@@ -28,7 +28,7 @@
     letter-spacing: 3.24px;
     text-transform: uppercase;
     color: $secondary-color;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
 
   &__titulo {
@@ -37,8 +37,8 @@
     font-weight: 700;
     line-height: 47px;
     color: $secondary-color;
-    margin: 0 0 24px;
-    max-width: 580px;
+    margin: 0 0 23px;
+    max-width: 585px;
 
     @include mobile {
       font-size: 28px;
@@ -48,6 +48,7 @@
 
   &__btn {
     margin-top: $spacing-sm;
+    color: #00512A;
   }
 
   // ─── Coluna Direita ───
@@ -115,9 +116,10 @@
       border-radius: $radius-xl 0;
       border: 1px solid #b6b6b6; // Cor específica do Figma
       background: $background-color;
-      max-width: 200px;
+      max-width: 210px;
       height: auto;
-      padding: 16px;
+      padding: 18px 15px;
+      width: 100%;
     }
   }
 }

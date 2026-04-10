@@ -1,4 +1,5 @@
 <?php
+
 /**
  * The template for Blogs
  */
@@ -39,66 +40,68 @@ get_header();
                 $query_destaques = new WP_Query($args_destaques);
 
                 if ($query_destaques->have_posts()):
-                    ?>
-                            <div class="destaques-carousel">
-                                <div class="swiper">
-                                    <div class="swiper-wrapper">
-                                        <?php
-                                        while ($query_destaques->have_posts()):
-                                            $query_destaques->the_post();
-                                            ?>
-                                                    <div class="swiper-slide">
-                                                        <?php get_template_part('template-parts/content-card-destaque'); ?>
-                                                    </div>
-                                                <?php
-                                        endwhile;
-                                        wp_reset_postdata();
-                                        ?>
+                ?>
+                    <div class="destaques-carousel">
+                        <div class="swiper">
+                            <div class="swiper-wrapper">
+                                <?php
+                                while ($query_destaques->have_posts()):
+                                    $query_destaques->the_post();
+                                ?>
+                                    <div class="swiper-slide">
+                                        <?php get_template_part('template-parts/content-card-destaque'); ?>
                                     </div>
-                                </div>
-                                <!-- Navigation -->
-                                <div class="swiper-button-prev"></div>
-                                <div class="swiper-button-next"></div>
+                                <?php
+                                endwhile;
+                                wp_reset_postdata();
+                                ?>
                             </div>
-                        <?php
+                        </div>
+                        <!-- Navigation -->
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+
+                        <h2 class="blog-text">Conteúdos que ajudam a entender melhor cada etapa até o seu imóvel. Dicas, novidades e informações sobre financiamento, mercado imobiliário e planejamento.</h2>
+                    </div>
+                <?php
                 endif; ?>
             </div>
         </div>
 
         <div class="row">
-            
+
             <!-- Coluna Principal: Listagem dos Posts -->
             <div class="col-lg-8">
                 <?php if (have_posts()): ?>
-                            <div class="row">
-                                <?php while (have_posts()):
-                                    the_post(); ?>
-                                            <div class="col-md-6 mb-4">
-                                                <?php get_template_part('template-parts/content-card-blog'); ?>
-                                            </div>
-                                        <?php
-                                endwhile; ?>
+                    <div class="row">
+                        <?php while (have_posts()):
+                            the_post(); ?>
+                            <div class="col-md-6 mb-4">
+                                <?php get_template_part('template-parts/content-card-blog'); ?>
                             </div>
-
-                            <!-- Paginação (Usando função nativa e mais segura do WP 4.1+) -->
-                            <div class="row mt-4">
-                                <div class="col-12 content-paginacao">
-                                    <?php
-                                    the_posts_pagination(array(
-                                        'mid_size' => 2,
-                                        'prev_text' => __('&laquo; Anterior', 'textdomain'),
-                                        'next_text' => __('Próximo &raquo;', 'textdomain'),
-                                    ));
-                                    ?>
-                                </div>
-                            </div>
-
                         <?php
+                        endwhile; ?>
+                    </div>
+
+                    <!-- Paginação (Usando função nativa e mais segura do WP 4.1+) -->
+                    <div class="row mt-4">
+                        <div class="col-12 content-paginacao">
+                            <?php
+                            the_posts_pagination(array(
+                                'mid_size' => 2,
+                                'prev_text' => __('&laquo; Anterior', 'textdomain'),
+                                'next_text' => __('Próximo &raquo;', 'textdomain'),
+                            ));
+                            ?>
+                        </div>
+                    </div>
+
+                <?php
                 else: ?>
-                            <div class="alert alert-warning" role="alert">
-                                Ainda não há postagens vinculadas a esta categoria.
-                            </div>
-                        <?php
+                    <div class="alert alert-warning" role="alert">
+                        Ainda não há postagens vinculadas a esta categoria.
+                    </div>
+                <?php
                 endif; ?>
             </div>
 

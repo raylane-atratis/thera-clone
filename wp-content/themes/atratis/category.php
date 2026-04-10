@@ -42,6 +42,8 @@ get_header();
                 if ($query_destaques->have_posts()):
                 ?>
                     <div class="destaques-carousel">
+                        <h2 class="blog-text">Conteúdos que ajudam a entender melhor cada etapa até o seu imóvel. Dicas, novidades e informações sobre financiamento, mercado imobiliário e planejamento.</h2>
+
                         <div class="swiper">
                             <div class="swiper-wrapper">
                                 <?php
@@ -61,7 +63,7 @@ get_header();
                         <div class="swiper-button-prev"></div>
                         <div class="swiper-button-next"></div>
 
-                        <h2 class="blog-text">Conteúdos que ajudam a entender melhor cada etapa até o seu imóvel. Dicas, novidades e informações sobre financiamento, mercado imobiliário e planejamento.</h2>
+
                     </div>
                 <?php
                 endif; ?>

@@ -32,10 +32,18 @@
 
       .share-links__title {
         text-align: start;
+
+        @include mobile {
+          text-align: center;
+        }
       }
 
       .share-links__list {
         justify-content: start;
+
+        @include mobile {
+          justify-content: center;
+        }
       }
     }
   }

@@ -53,31 +53,7 @@ section.carrossel-full {
     }
 
     .btn-carrossel-full {
-      background-color: $primary-color;
-      border-radius: 20px 0;
       padding: rem(12) rem(32);
-      display: inline-flex;
-      align-items: center;
-      gap: rem(14);
-      text-decoration: none;
-      transition: background-color 0.3s ease;
-
-      span {
-        font-size: rem(18);
-        font-weight: 700;
-        color: $secondary-color;
-      }
-
-      .icon svg path {
-        fill: $secondary-color;
-      }
-
-      &:hover {
-        background-color: darken($primary-color, 10%);
-        .icon {
-          transform: translateX(5px);
-        }
-      }
     }
   }
 
@@ -124,7 +100,7 @@ section.carrossel-full {
     .swiper-slide {
       width: rem(800);
       transition: all 0.4s ease;
-      
+
       // Efeito de destaque central (somente o ativo fica 100% visível)
       &:not(.swiper-slide-active) {
         opacity: 0.4;
@@ -134,7 +110,7 @@ section.carrossel-full {
       @media (max-width: 991px) {
         width: 80%;
       }
-      
+
       @media (max-width: 768px) {
         width: 85%;
         &:not(.swiper-slide-active) {

@@ -37,7 +37,7 @@ $class       = get_sub_field('classe');
 
             <?php if ($btn_nome && $btn_link): ?>
                 <div class="carrossel-full__btn">
-                    <a href="<?php echo esc_url($btn_link); ?>" class="btn-carrossel-full">
+                    <a href="<?php echo esc_url($btn_link); ?>" class="btn-carrossel-full btn">
                         <span>
                             <?php echo esc_html($btn_nome); ?>
                         </span>

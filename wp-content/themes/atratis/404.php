@@ -9,7 +9,7 @@
             <svg width="250" height="200" viewBox="0 0 250 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="img-fluid">
                 <circle cx="125" cy="180" r="100" fill="#f0f2f5" fill-opacity="0.5"/>
                   <!-- Octagon Sign -->
-                <path d="M95 20 L155 20 L185 50 L185 110 L155 140 L95 140 L65 110 L65 50 Z" fill="#4B5596" stroke="#fff" stroke-width="4"/>
+                <path d="M95 20 L155 20 L185 50 L185 110 L155 140 L95 140 L65 110 L65 50 Z" fill="#42ce02" stroke="#fff" stroke-width="4"/>
                 <text x="125" y="95" font-family="Arial, sans-serif" font-weight="bold" font-size="36" fill="white" text-anchor="middle">404</text>
                 <rect x="121" y="140" width="8" height="60" fill="#2c3e50"/>
                 <!-- Cone -->

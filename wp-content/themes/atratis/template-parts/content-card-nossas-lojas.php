@@ -27,19 +27,15 @@ $link_title = isset($link_botao['title']) && $link_botao['title'] ? $link_botao[
             <span class="card-nossas-lojas__categoria"><?php echo esc_html($cat_name); ?></span>
         <?php endif; ?>
 
+        <?php if ($link_botao && $link_url !== '#'): ?>
+            <a href="<?php echo esc_url($link_url); ?>" class="card-nossas-lojas__link-abs" target="<?php echo esc_attr($link_target); ?>" aria-label="<?php echo esc_attr(sprintf('Ver mapa: %s', $title)); ?>"></a>
+        <?php endif; ?>
+
         <?php if ($thumb_id): ?>
-            <?php if ($link_url !== '#'): ?>
-                <a href="<?php echo esc_url($link_url); ?>" target="<?php echo esc_attr($link_target); ?>" aria-label="<?php echo esc_attr(sprintf('Ver mapa: %s', $title)); ?>">
-            <?php endif; ?>
-            
             <?php echo wp_get_attachment_image($thumb_id, 'medium_large', false, [
                 'class' => 'card-nossas-lojas__img',
                 'loading' => 'lazy',
             ]); ?>
-            
-            <?php if ($link_url !== '#'): ?>
-                </a>
-            <?php endif; ?>
         <?php endif; ?>
     </div>
 

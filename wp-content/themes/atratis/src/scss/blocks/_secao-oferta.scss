@@ -199,29 +199,12 @@
     }
 
     &__btn {
-      background: $primary-color;
-      color: $secondary-color;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: rem(15);
       padding: rem(11) rem(36);
-      border-radius: rem(20) 0;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: rem(18);
-      margin-top: rem(20);
-      transition: 0.3s;
+      width: 100%;
+      margin-top: 20px;
 
       svg {
         transition: transform 0.3s;
-      }
-
-      &:hover {
-        background: darken(#42ce02, 5%);
-        svg {
-          transform: translateX(8px);
-        }
       }
     }
   }

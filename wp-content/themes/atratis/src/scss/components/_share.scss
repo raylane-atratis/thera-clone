@@ -10,7 +10,7 @@
     font-weight: 400;
     line-height: 1.8; // Aproximado para 29px
     text-align: center;
-    color: $text-color-light; // Utilizada para substituir o #8d89a5
+    color: #00512a; // Utilizada para substituir o #8d89a5
     margin-bottom: $spacing-lg; // Equivale aproximadamente a 24-25px
   }
 
@@ -37,7 +37,7 @@
       display: flex;
       align-items: center;
       gap: $spacing-sm; // Equivale a 8px
-      color: $text-color-light; // Utilizada para substituir o #8d89a5
+      color: #484d51; // Utilizada para substituir o #8d89a5
       text-decoration: none;
       transition: color $transition-fast;
 

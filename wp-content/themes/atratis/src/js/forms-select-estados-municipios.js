@@ -7,8 +7,20 @@
   let cidadesData = null;
 
   // URL dinâmica para não quebrar em produção / subdiretórios
-  const themeUrl = typeof atratisData !== "undefined" ? atratisData.themeUrl : "";
-  const jsonUrl = themeUrl ? themeUrl + "/assets/json/municipios.json" : "http://localhost/victa/wp-content/themes/atratis/assets/json/municipios.json";
+  let themeUrl = window.atratisData ? window.atratisData.themeUrl : "";
+  if (!themeUrl) {
+    const scripts = document.getElementsByTagName("script");
+    for (let i = 0; i < scripts.length; i++) {
+      if (scripts[i].src && scripts[i].src.indexOf("themes/atratis") !== -1) {
+        themeUrl = scripts[i].src.split("/assets/")[0].split("/src/")[0];
+        break;
+      }
+    }
+  }
+
+  const jsonUrl = themeUrl
+    ? themeUrl + "/assets/json/municipios.json"
+    : "/wp-content/themes/atratis/assets/json/municipios.json";
 
   // 🔥 CARREGA JSON UMA VEZ — Observer só inicia após dados prontos
   fetch(jsonUrl)
@@ -36,12 +48,14 @@
   // =========================
   function initForms() {
     // Busca todas as DIVS wrapper providas no formulario CF7
-    const formContainers = document.querySelectorAll(".formulario-proposta, .formulario-orcamento, .form-dad");
+    const formContainers = document.querySelectorAll(
+      ".formulario-proposta, .formulario-orcamento, .form-dad",
+    );
 
     formContainers.forEach((container) => {
       // Sobe até capturar o elemento <form> de fato onde o submit vai acontecer
       const formEl = container.closest("form");
-      
+
       // Se por acaso a div estiver solta sem um form em volta (preview html etc), pegamos a div com fallback.
       const targetEventEl = formEl || container;
 
@@ -52,12 +66,19 @@
 
       const uf = container.querySelector('#uf, [name="uf"], select[id*="uf"]');
       // Adicionado ID #cidade_proxy que você usa em `.formulario-proposta`
-      const cidadeSelect = container.querySelector("#cidade_proxy, #cidade_select");
+      const cidadeSelect = container.querySelector(
+        "#cidade_proxy, #cidade_select",
+      );
       const cidadeHidden =
-        container.querySelector("#cidade") || container.querySelector('[name="cidade"]');
+        container.querySelector("#cidade") ||
+        container.querySelector('[name="cidade"]');
 
       if (!uf || !cidadeSelect || !cidadeHidden) {
-          console.warn("Faltando inputs principais para estado/municipio", { uf, cidadeSelect, cidadeHidden });
+        console.warn("Faltando inputs principais para estado/municipio", {
+          uf,
+          cidadeSelect,
+          cidadeHidden,
+        });
       }
 
       // =========================

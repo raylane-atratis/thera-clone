@@ -194,7 +194,7 @@
                 border-color: #003314 !important;
               }
             }
-          } 
+          }
           &.current-menu-item,
           &.active {
             a {
@@ -235,11 +235,68 @@
           }
         }
 
+        &.menu-item-has-children > a {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+
+          &::after {
+            content: "";
+            display: inline-block;
+            width: 12px;
+            height: 8px;
+            background-color: currentColor;
+            -webkit-mask: url("data:image/svg+xml;charset=utf-8,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.707038 0.707101L5.72168 5.72174L10.7363 0.707101' stroke='white' stroke-width='2'/%3E%3C/svg%3E")
+              no-repeat center / contain;
+            mask: url("data:image/svg+xml;charset=utf-8,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.707038 0.707101L5.72168 5.72174L10.7363 0.707101' stroke='white' stroke-width='2'/%3E%3C/svg%3E")
+              no-repeat center / contain;
+            transition: transform 0.3s ease;
+          }
+        }
+
+        &.submenu-open > a::after {
+          transform: rotate(180deg);
+        }
+
         &.submenu-open > ul.sub-menu {
           max-height: 500px;
           opacity: 1;
           padding: 10px 0;
         }
+      }
+    }
+
+    // Ações Mobile (Botões CTA)
+    .mobile-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 15px;
+      width: 100%;
+      padding: 0 40px; // Alinha com o margin dos menus
+      margin-top: auto; // Empurra para baixo se houver espaço
+      margin-bottom: 30px;
+
+      .btn {
+        width: 100%;
+        min-height: 49px;
+        justify-content: center;
+
+        // Assegurando que a borda do outline btn não estoure no mobile
+        &.btn-area-cliente {
+          background-color: transparent;
+          color: $secondary-color;
+          border: 1px solid $secondary-color;
+
+          &:hover {
+            color: #fff;
+          }
+        }
+      }
+
+      @include desktop {
+        display: none; // Esconde no desktop
       }
     }
 
@@ -378,7 +435,7 @@
               top: 100%;
               left: 50%;
               transform: translateX(-50%) translateY(10px);
-              min-width: 220px;
+              min-width: 263px;
               background-color: #ffffff;
               border: none;
               border-top: 3px solid $primary-color;

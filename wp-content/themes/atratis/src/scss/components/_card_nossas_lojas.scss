@@ -23,23 +23,38 @@
     aspect-ratio: 16 / 15;
     background-color: #f0f0f0;
 
-    a {
+    .card-nossas-lojas__link-abs {
       display: block;
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0);
+      transition: background-color $transition-base;
+      pointer-events: none;
+      z-index: 2;
     }
 
     .card-nossas-lojas__img {
       display: block;
-      max-width: 384px;
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform $transition-base;
     }
 
-    &:hover .card-nossas-lojas__img {
-      transform: scale(1.06);
+    &:hover {
+      &::after {
+        background-color: rgba(0, 0, 0, 0.4);
+      }
+      .card-nossas-lojas__img {
+        transform: scale(1.06);
+      }
     }
   }
 
@@ -48,7 +63,7 @@
     position: absolute;
     bottom: $spacing-md;
     right: $spacing-md;
-    z-index: 2;
+    z-index: 3;
     background: #ff4d00;
     color: #fff;
     padding: 2px 12px;

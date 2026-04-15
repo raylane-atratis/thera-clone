@@ -27,6 +27,31 @@
     }
   }
 
+  .faq__filter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    margin-bottom: $spacing-xl;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+
+      .at-select {
+        max-width: 100%;
+      }
+    }
+
+    &-label {
+      font-family: $font-primary;
+      font-size: 18px;
+      font-weight: 500;
+      color: $text-color;
+    }
+  }
+
   .faq__wrapper {
     display: flex;
     flex-direction: column;

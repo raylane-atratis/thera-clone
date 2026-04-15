@@ -45,7 +45,7 @@ if (!function_exists('atratis_setup')):
 		// Tamanhos de imagem customizados
 		add_image_size('card-thumb', 400, 300, true);
 		add_image_size('banner-desktop', 1920, 800, true);
-		add_image_size('banner-mobile', 768, 600, true);
+		add_image_size('banner-mobile', 768, 9999, false);
 	}
 endif;
 add_action('after_setup_theme', 'atratis_setup');
@@ -518,6 +518,7 @@ function injetar_dados_empreendimentos_json()
 			$bairro = wp_get_post_terms(get_the_ID(), 'bairro', array('fields' => 'slugs'));
 			$estagio_terms = wp_get_post_terms(get_the_ID(), 'estagio_obra');
 			$estagio_slug = !empty($estagio_terms) ? $estagio_terms[0]->slug : '';
+			$estagio_nome = !empty($estagio_terms) ? $estagio_terms[0]->name : '';
 			$estagio_svg = '';
 			if (!empty($estagio_terms)) {
 				$estagio_svg = get_field('svg', $estagio_terms[0]);
@@ -540,6 +541,7 @@ function injetar_dados_empreendimentos_json()
 				'cidade' => !empty($cidade) ? $cidade[0] : '',
 				'bairro' => !empty($bairro) ? $bairro[0] : '',
 				'estagio' => $estagio_slug,
+				'estagio_nome' => $estagio_nome,
 				'estagio_svg' => $estagio_svg ?: '',
 			);
 		}
@@ -644,3 +646,97 @@ function atratis_load_imprensa_page() {
 }
 add_action('wp_ajax_load_imprensa_page', 'atratis_load_imprensa_page');
 add_action('wp_ajax_nopriv_load_imprensa_page', 'atratis_load_imprensa_page');
+
+/**
+ * Renderiza um item de FAQ.
+ */
+function atratis_render_faq_item($pergunta, $resposta, $current_page_url) {
+    $whatsapp_url = 'https://api.whatsapp.com/send?text=' . rawurlencode('Tenho uma dúvida sobre: ' . $pergunta . ' - ' . $current_page_url);
+    ?>
+    <div class="faq__item">
+        <button class="faq__question" type="button" aria-expanded="false">
+            <span class="faq__question-text"><?php echo esc_html($pergunta); ?></span>
+            <div class="faq__question-action">
+                <span class="faq__question-icon faq__question-icon--plus" aria-hidden="true">
+                    <svg width="31" height="31" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M29.0625 17H1.9375C0.865417 17 0 16.33 0 15.5C0 14.67 0.865417 14 1.9375 14H29.0625C30.1346 14 31 14.67 31 15.5C31 16.33 30.1346 17 29.0625 17Z" fill="#42CE02" />
+                        <path d="M17 1.9375V29.0625C17 30.1346 16.33 31 15.5 31C14.67 31 14 30.1346 14 29.0625L14 1.9375C14 0.865417 14.67 0 15.5 0C16.33 0 17 0.865417 17 1.9375Z" fill="#42CE02" />
+                    </svg>
+                </span>
+                <span class="faq__question-icon faq__question-icon--minus" aria-hidden="true">
+                    <svg width="31" height="3" viewBox="0 0 31 3" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M29.0625 3H1.9375C0.865417 3 0 2.33 0 1.5C0 0.67 0.865417 0 1.9375 0H29.0625C30.1346 0 31 0.67 31 1.5C31 2.33 30.1346 3 29.0625 3Z" fill="#42CE02" />
+                    </svg>
+                </span>
+            </div>
+        </button>
+        <div class="resposta" aria-hidden="true">
+            <div class="resposta__inner">
+                <?php echo $resposta; ?>
+
+                <a href="<?php echo esc_url($whatsapp_url); ?>" target="_blank" rel="noopener noreferrer" class="faq__btn-whats">
+                    <p>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20.52 3.44C18.24 1.15 15.2 0 11.95 0C5.35 0 0 5.4 0 12C0 14.12 0.55 16.18 1.6 18L0 24L6.14 22.38C7.9 23.36 9.88 23.9 11.94 23.9h0.01C18.55 23.9 23.9 18.5 23.9 11.9C23.9 8.7 22.65 5.65 20.52 3.44ZM11.95 21.9C10.13 21.9 8.35 21.41 6.8 20.5L6.44 20.28L2.83 21.23L3.79 17.72L3.57 17.36C2.55 15.75 2 13.92 2 12C2 6.5 6.47 2 11.95 2C14.62 2 17.15 3.03 19.03 4.93C20.9 6.8 21.9 9.3 21.9 11.95C21.9 17.43 17.45 21.9 11.95 21.9ZM17.43 14.33C17.12 14.18 15.65 13.45 15.38 13.35C15.1 13.25 14.9 13.2 14.7 13.5C14.5 13.8 13.95 14.47 13.75 14.68C13.55 14.88 13.35 14.9 13.05 14.75C12.75 14.6 11.75 14.28 10.55 13.2C9.6 12.25 8.95 11.23 8.75 10.93C8.55 10.63 8.7 10.45 8.85 10.3C9 10.15 9.15 9.95 9.3 9.77C9.45 9.6 9.5 9.5 9.6 9.3C9.7 9.1 9.65 8.9 9.55 8.75C9.45 8.6 8.85 7.15 8.6 6.53C8.35 5.92 8.1 6.01 7.9 6.01C7.7 6.01 7.5 6.01 7.3 6.01C7.1 6.01 6.75 6.09 6.45 6.4C6.15 6.7 5.35 7.45 5.35 8.95C5.35 10.45 6.55 11.88 6.7 12.08C6.9 12.33 8.85 15.33 11.85 16.63C12.55 16.93 13.15 17.11 13.6 17.26C14.35 17.5 15.05 17.45 15.6 17.37C16.2 17.27 17.45 16.6 17.7 15.85C17.95 15.1 17.95 14.48 17.85 14.33C17.75 14.18 17.55 14.1 17.25 13.95" fill="#42CE02" />
+                        </svg>
+                        Compartilhe por <strong>Whatsapp</strong>
+                    </p>
+                </a>
+            </div>
+        </div>
+    </div>
+    <?php
+}
+
+/**
+ * AJAX: Filtrar FAQ por categoria.
+ */
+function atratis_filter_faq() {
+    if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'atratis_faq_filter')) {
+        wp_send_json_error(array('message' => 'Falha de segurança.'));
+    }
+
+    $category = isset($_POST['category']) ? sanitize_title(wp_unslash($_POST['category'])) : 'all';
+    $current_page_url = isset($_POST['page_url']) ? esc_url_raw(wp_unslash($_POST['page_url'])) : home_url('/');
+
+    $args = array(
+        'post_type'      => 'faq',
+        'posts_per_page' => -1,
+        'orderby'        => 'menu_order',
+        'order'          => 'ASC',
+        'post_status'    => 'publish',
+    );
+
+    if ('all' !== $category && '' !== $category) {
+        $args['tax_query'] = array(
+            array(
+                'taxonomy' => 'categoria-faq',
+                'field'    => 'slug',
+                'terms'    => $category,
+            ),
+        );
+    }
+
+    $query_faq = new WP_Query($args);
+
+    ob_start();
+
+    if ($query_faq->have_posts()) {
+        while ($query_faq->have_posts()) {
+            $query_faq->the_post();
+
+            $pergunta = get_the_title();
+            $resposta = apply_filters('the_content', get_the_content());
+            atratis_render_faq_item($pergunta, $resposta, $current_page_url);
+        }
+    } else {
+        echo '<p class="faq__empty">Nenhuma pergunta encontrada nesta categoria.</p>';
+    }
+
+    $html = ob_get_clean();
+    wp_reset_postdata();
+
+    wp_send_json_success(array('html' => $html));
+}
+add_action('wp_ajax_atratis_filter_faq', 'atratis_filter_faq');
+add_action('wp_ajax_nopriv_atratis_filter_faq', 'atratis_filter_faq');

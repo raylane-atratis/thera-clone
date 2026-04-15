@@ -1,0 +1,116 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+.at-select {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 300px;
+  user-select: none;
+
+  &__trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    color: $text-color;
+    height: 52px;
+    line-height: 52px;
+    background: #ffffff;
+    border: 1px solid $secondary-color;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      line-height: 1;
+    }
+  }
+
+  &__arrow {
+    display: flex;
+    align-items: center;
+    transition: transform $transition-fast;
+
+    svg {
+      width: 14px;
+      height: 8px;
+      
+      path {
+        stroke: $secondary-color;
+      }
+    }
+  }
+
+  &__options {
+    position: absolute;
+    display: block;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #ebebeb;
+    border-radius: 12px;
+    box-shadow: $shadow-md;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: all $transition-fast;
+    z-index: $z-dropdown;
+    max-height: 250px;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 3px;
+    }
+  }
+
+  &__option {
+    padding: 12px 20px;
+    font-size: 15px;
+    color: $text-color;
+    cursor: pointer;
+    transition: background $transition-fast;
+
+    &:hover {
+      background: rgba($secondary-color, 0.05);
+      color: $secondary-color;
+    }
+
+    &.selected {
+      background: rgba($secondary-color, 0.1);
+      color: $secondary-color;
+      font-weight: 600;
+    }
+  }
+
+  // Open state
+  &.is-open {
+    .at-select__trigger {
+      border-color: $secondary-color;
+      box-shadow: 0 0 0 4px rgba($secondary-color, 0.1);
+    }
+
+    .at-select__arrow {
+      transform: rotate(180deg);
+    }
+
+    .at-select__options {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+  }
+}

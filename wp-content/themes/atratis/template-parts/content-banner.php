@@ -131,7 +131,7 @@ $mobileQuery = new WP_Query($mobileArgs);
 			<div class="swiper-wrapper">
 				<?php while ($mobileQuery->have_posts()) : $mobileQuery->the_post();
 					// Imagem otimizada (fallback para full)
-					$img_url = get_the_post_thumbnail_url(get_the_ID(), 'banner-mobile') ?: get_the_post_thumbnail_url(get_the_ID(), 'full');
+					$img_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
 
 					// LCP condicional: primeiro slide = eager, demais = lazy
 					$is_first = ($mobileQuery->current_post === 0);
@@ -144,7 +144,7 @@ $mobileQuery = new WP_Query($mobileArgs);
 				?>
 					<div class="swiper-slide">
 						<?php if ($btnLink) : ?>
-							<a href="<?php echo esc_url($btnLink); ?>" target="<?php echo esc_attr($target); ?>" class="d-block w-100 h-100">
+							<a href="<?php echo esc_url($btnLink); ?>" target="<?php echo esc_attr($target); ?>" class="d-block w-100 h-auto">
 								<img src="<?php echo esc_url($img_url); ?>" alt="<?php the_title_attribute(); ?>" class="w-100 h-auto" loading="<?php echo $loading_attr; ?>" <?php echo $priority_attr; ?>>
 							</a>
 						<?php else : ?>

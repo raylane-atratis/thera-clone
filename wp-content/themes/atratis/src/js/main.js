@@ -29,6 +29,7 @@ import { initPlantasSwiper } from "./swiper-plantas.js";
 import { initTimelineSwiper } from "./timeline-swipper.js";
 import { initEsgSwiper } from "./swiper-esg.js";
 import { initCanalVendas } from "./canal-vendas.js";
+import { initCustomSelects } from "./custom-select.js";
 
 // Inicializa os componentes
 document.addEventListener("DOMContentLoaded", () => {
@@ -49,6 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTimelineSwiper();
   initEsgSwiper();
   initCanalVendas();
+  initCustomSelects();
   // Binding global do Fancybox
   Fancybox.bind("[data-fancybox]", {});
 });

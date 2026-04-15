@@ -8,9 +8,37 @@
 include 'conf_gerais.php';
 
 $titulo = get_sub_field('titulo');
-$perguntas_selecionadas = get_sub_field('lista_de_perguntas_e_respostas');
 $texto_fim = get_sub_field('texto-fim') ? get_sub_field('texto-fim') : "Dúvidas? Fale conosco";
 $link_fale_conosco = get_sub_field('link-fale-conosco');
+
+// Query para buscar as perguntas do post type 'faq'
+$args = array(
+    'post_type'      => 'faq',
+    'posts_per_page' => -1,
+    'orderby'        => 'menu_order',
+    'order'          => 'ASC',
+);
+
+$query_faq = new WP_Query($args);
+$current_page_url = get_permalink();
+$faq_categorias = get_terms(array(
+    'taxonomy'   => 'categoria-faq',
+    'hide_empty' => false,
+));
+
+wp_enqueue_script(
+    'faq-ajax',
+    get_template_directory_uri() . '/public/js/faq-ajax.js',
+    array(),
+    filemtime(get_template_directory() . '/public/js/faq-ajax.js'),
+    true
+);
+
+wp_localize_script('faq-ajax', 'atratisFaqAjax', array(
+    'ajax_url'         => admin_url('admin-ajax.php'),
+    'nonce'            => wp_create_nonce('atratis_faq_filter'),
+    'current_page_url' => $current_page_url,
+));
 
 ?>
 
@@ -25,47 +53,42 @@ $link_fale_conosco = get_sub_field('link-fale-conosco');
                     </div>
                 <?php endif; ?>
 
-                <?php if ($perguntas_selecionadas) : ?>
-                    <div class="faq__wrapper">
-                        <?php foreach ($perguntas_selecionadas as $item) :
-                            $pergunta = $item['pergunta'];
-                            $resposta = $item['resposta'];
-                        ?>
-                            <div class="faq__item">
-                                <button class="faq__question" type="button" aria-expanded="false">
-                                    <span class="faq__question-text"><?php echo esc_html($pergunta); ?></span>
-                                    <div class="faq__question-action">
-                                        <span class="faq__question-icon faq__question-icon--plus" aria-hidden="true">
-                                            <svg width="31" height="31" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M29.0625 17H1.9375C0.865417 17 0 16.33 0 15.5C0 14.67 0.865417 14 1.9375 14H29.0625C30.1346 14 31 14.67 31 15.5C31 16.33 30.1346 17 29.0625 17Z" fill="#42CE02" />
-                                                <path d="M17 1.9375V29.0625C17 30.1346 16.33 31 15.5 31C14.67 31 14 30.1346 14 29.0625L14 1.9375C14 0.865417 14.67 0 15.5 0C16.33 0 17 0.865417 17 1.9375Z" fill="#42CE02" />
-                                            </svg>
-                                        </span>
-                                        <span class="faq__question-icon faq__question-icon--minus" aria-hidden="true">
-                                            <svg width="31" height="3" viewBox="0 0 31 3" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M29.0625 3H1.9375C0.865417 3 0 2.33 0 1.5C0 0.67 0.865417 0 1.9375 0H29.0625C30.1346 0 31 0.67 31 1.5C31 2.33 30.1346 3 29.0625 3Z" fill="#42CE02" />
-                                            </svg>
-                                        </span>
-                                    </div>
-                                </button>
-                                <div class="resposta" aria-hidden="true">
-                                    <div class="resposta__inner">
-                                        <?php echo wp_kses_post($resposta); ?>
-
-                                        <a href="https://api.whatsapp.com/send?text=<?php echo urlencode('Tenho uma dúvida sobre: ' . $pergunta . ' - ' . get_permalink()); ?>" target="_blank" class="faq__btn-whats">
-                                            <p>
-                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <path d="M20.52 3.44C18.24 1.15 15.2 0 11.95 0C5.35 0 0 5.4 0 12C0 14.12 0.55 16.18 1.6 18L0 24L6.14 22.38C7.9 23.36 9.88 23.9 11.94 23.9h0.01C18.55 23.9 23.9 18.5 23.9 11.9C23.9 8.7 22.65 5.65 20.52 3.44ZM11.95 21.9C10.13 21.9 8.35 21.41 6.8 20.5L6.44 20.28L2.83 21.23L3.79 17.72L3.57 17.36C2.55 15.75 2 13.92 2 12C2 6.5 6.47 2 11.95 2C14.62 2 17.15 3.03 19.03 4.93C20.9 6.8 21.9 9.3 21.9 11.95C21.9 17.43 17.45 21.9 11.95 21.9ZM17.43 14.33C17.12 14.18 15.65 13.45 15.38 13.35C15.1 13.25 14.9 13.2 14.7 13.5C14.5 13.8 13.95 14.47 13.75 14.68C13.55 14.88 13.35 14.9 13.05 14.75C12.75 14.6 11.75 14.28 10.55 13.2C9.6 12.25 8.95 11.23 8.75 10.93C8.55 10.63 8.7 10.45 8.85 10.3C9 10.15 9.15 9.95 9.3 9.77C9.45 9.6 9.5 9.5 9.6 9.3C9.7 9.1 9.65 8.9 9.55 8.75C9.45 8.6 8.85 7.15 8.6 6.53C8.35 5.92 8.1 6.01 7.9 6.01C7.7 6.01 7.5 6.01 7.3 6.01C7.1 6.01 6.75 6.09 6.45 6.4C6.15 6.7 5.35 7.45 5.35 8.95C5.35 10.45 6.55 11.88 6.7 12.08C6.9 12.33 8.85 15.33 11.85 16.63C12.55 16.93 13.15 17.11 13.6 17.26C14.35 17.5 15.05 17.45 15.6 17.37C16.2 17.27 17.45 16.6 17.7 15.85C17.95 15.1 17.95 14.48 17.85 14.33C17.75 14.18 17.55 14.1 17.25 13.95" fill="#42CE02" />
-                                                </svg>
-                                                Compartilhe por <strong>Whatsapp</strong>
-                                            </p>
-                                        </a>
-                                    </div>
-                                </div>
+                <div class="faq__filter">
+                    <span class="faq__filter-label">Filtro:</span>
+                    <div class="at-select" id="faq-filter">
+                        <div class="at-select__trigger">
+                            <span>Todos</span>
+                            <div class="at-select__arrow">
+                                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M1 1L7 7L13 1" stroke="#00512A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
                             </div>
-                        <?php endforeach; ?>
+                        </div>
+                        <div class="at-select__options">
+                            <div class="at-select__option selected" data-value="all">Todos</div>
+                            <?php if (!is_wp_error($faq_categorias) && !empty($faq_categorias)) : ?>
+                                <?php foreach ($faq_categorias as $categoria) : ?>
+                                    <div class="at-select__option" data-value="<?php echo esc_attr($categoria->slug); ?>">
+                                        <?php echo esc_html($categoria->name); ?>
+                                    </div>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
+                        </div>
                     </div>
-                <?php endif; ?>
+                </div>
+
+                <div class="faq__wrapper" id="faq-wrapper">
+                    <?php if ($query_faq->have_posts()) : ?>
+                        <?php while ($query_faq->have_posts()) : $query_faq->the_post();
+                            $pergunta = get_the_title();
+                            $resposta = apply_filters('the_content', get_the_content());
+                            atratis_render_faq_item($pergunta, $resposta, $current_page_url);
+                        endwhile; ?>
+                    <?php else : ?>
+                        <p class="faq__empty">Nenhuma pergunta encontrada.</p>
+                    <?php endif; ?>
+                    <?php wp_reset_postdata(); ?>
+                </div>
 
                 <div class="faq__divider-container">
                     <div class="faq__divider-line"></div>

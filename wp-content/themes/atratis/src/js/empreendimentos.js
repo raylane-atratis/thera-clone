@@ -40,11 +40,7 @@ export function initEmpreendimentos() {
       ? `<span class="card-imovel__badge">${imovel.badge}</span>`
       : "";
 
-    let estagioFormatado = imovel.estagio
-      ? imovel.estagio
-          .replace(/-/g, " ")
-          .replace(/\b\w/g, (l) => l.toUpperCase())
-      : "Lançamento";
+    let estagioFormatado = imovel.estagio_nome || "Lançamento";
 
     // SVG do estágio: usa o SVG do ACF se disponível, senão usa o ícone padrão
     let estagioSvg = imovel.estagio_svg

@@ -34,77 +34,99 @@ $estagios = get_terms(array('taxonomy' => 'estagio_obra', 'hide_empty' => true))
 </div>
 
 
-    <section class="secao-empreendimentos secao-empreendimentos--archive">
-        <div class="container secao-empreendimentos__container">
+<section class="secao-empreendimentos secao-empreendimentos--archive">
+    <div class="container secao-empreendimentos__container">
 
-            <!-- Filtros (idênticos à seção) -->
-            <div class="secao-empreendimentos__filtros">
-                <span class="secao-empreendimentos__filtros-label">Filtro:</span>
+        <div class="secao-empreendimentos__filtros">
+            <span class="secao-empreendimentos__filtros-label">Filtro:</span>
 
-                <div class="secao-empreendimentos__filtros-grupo">
+            <div class="secao-empreendimentos__filtros-grupo">
 
-                    <!-- Select: Estado -->
-                    <!-- <div class="custom-select-wrapper">
-                        <select id="filtro-estado" class="custom-select" aria-label="Filtrar por Estado">
-                            <option value="todos">Estado</option>
-                            <?php foreach ($estados as $term): ?>
-                                <option value="<?php echo esc_attr($term->slug); ?>"><?php echo esc_html($term->name); ?></option>
-                            <?php
-endforeach; ?>
-                        </select>
-                    </div> -->
-
-                    <!-- Select: Cidade -->
-                    <div class="custom-select-wrapper">
-                        <select id="filtro-cidade" class="custom-select" aria-label="Filtrar por Cidade">
-                            <option value="todos">Cidade</option>
-                            <?php foreach ($cidades as $term): ?>
-                                <option value="<?php echo esc_attr($term->slug); ?>"><?php echo esc_html($term->name); ?></option>
-                            <?php
-endforeach; ?>
-                        </select>
+                <!-- Select: Cidade -->
+                <div class="at-select" id="filtro-cidade" aria-label="Filtrar por Cidade">
+                    <div class="at-select__trigger">
+                        <span>Cidade</span>
+                        <div class="at-select__arrow">
+                            <svg width="14" height="8" viewBox="0 0 14 8" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L7 7L13 1" stroke="#00512A" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
                     </div>
-
-                    <!-- Select: Bairro -->
-                    <div class="custom-select-wrapper">
-                        <select id="filtro-bairro" class="custom-select" aria-label="Filtrar por Bairro">
-                            <option value="todos">Bairro</option>
-                            <?php foreach ($bairros as $term): ?>
-                                <option value="<?php echo esc_attr($term->slug); ?>"><?php echo esc_html($term->name); ?></option>
-                            <?php
-endforeach; ?>
-                        </select>
+                    <div class="at-select__options">
+                        <div class="at-select__option selected" data-value="todos">Cidade</div>
+                        <?php foreach ($cidades as $term): ?>
+                            <div class="at-select__option" data-value="<?php echo esc_attr($term->slug); ?>">
+                                <?php echo esc_html($term->name); ?>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
-
-                    <!-- Select: Estágio da Obra -->
-                    <div class="custom-select-wrapper">
-                        <select id="filtro-estagio" class="custom-select" aria-label="Filtrar por Estágio da obra">
-                            <option value="todos">Estágio da obra</option>
-                            <?php foreach ($estagios as $term): ?>
-                                <option value="<?php echo esc_attr($term->slug); ?>"><?php echo esc_html($term->name); ?></option>
-                            <?php
-endforeach; ?>
-                        </select>
-                    </div>
-
-                    <button id="btn-filtrar" class="btn">Filtrar</button>
-
                 </div>
-            </div>
 
-            <!-- Grid de Cards (sem Swiper — populada via JS) -->
-            <div id="grid-imoveis" class="secao-empreendimentos__grid-archive">
-                <!-- Cards gerados pelo empreendimentos.js entram aqui (sem .swiper-slide) -->
-                <div class="secao-empreendimentos__loading">
-                    <p>Carregando empreendimentos...</p>
+                <!-- Select: Bairro -->
+                <div class="at-select" id="filtro-bairro" aria-label="Filtrar por Bairro">
+                    <div class="at-select__trigger">
+                        <span>Bairro</span>
+                        <div class="at-select__arrow">
+                            <svg width="14" height="8" viewBox="0 0 14 8" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L7 7L13 1" stroke="#00512A" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="at-select__options">
+                        <div class="at-select__option selected" data-value="todos">Bairro</div>
+                        <?php foreach ($bairros as $term): ?>
+                            <div class="at-select__option" data-value="<?php echo esc_attr($term->slug); ?>">
+                                <?php echo esc_html($term->name); ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
+
+                <!-- Select: Estágio da Obra -->
+                <div class="at-select" id="filtro-estagio" aria-label="Filtrar por Estágio da obra">
+                    <div class="at-select__trigger">
+                        <span>Estágio da obra</span>
+                        <div class="at-select__arrow">
+                            <svg width="14" height="8" viewBox="0 0 14 8" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L7 7L13 1" stroke="#00512A" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="at-select__options">
+                        <div class="at-select__option selected" data-value="todos">Estágio da obra</div>
+                        <?php foreach ($estagios as $term): ?>
+                            <div class="at-select__option" data-value="<?php echo esc_attr($term->slug); ?>">
+                                <?php echo esc_html($term->name); ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+
+                <button id="btn-filtrar" class="btn">Filtrar</button>
+
             </div>
-
-            <!-- Paginação JS -->
-            <nav class="secao-empreendimentos__paginacao" id="paginacao-empreendimentos" aria-label="Paginação de empreendimentos"></nav>
-
         </div>
-    </section>
+
+        <!-- Grid de Cards (sem Swiper — populada via JS) -->
+        <div id="grid-imoveis" class="secao-empreendimentos__grid-archive">
+            <!-- Cards gerados pelo empreendimentos.js entram aqui (sem .swiper-slide) -->
+            <div class="secao-empreendimentos__loading">
+                <p>Carregando empreendimentos...</p>
+            </div>
+        </div>
+
+        <!-- Paginação JS -->
+        <nav class="secao-empreendimentos__paginacao" id="paginacao-empreendimentos"
+            aria-label="Paginação de empreendimentos"></nav>
+
+    </div>
+</section>
 
 
 <?php get_footer(); ?>

@@ -5,6 +5,13 @@
 // BLOCO: Banner LP
 // ============================================================
 
+//Quem Somos
+.page-id-199 {
+  &.secao-banner--desktop {
+    height: 550px !important;
+  }
+}
+
 .secao-banner {
   @include section-padding;
   background-size: cover;
@@ -13,9 +20,12 @@
   display: flex;
   align-items: center;
 
+
+
   // --- Lógica de Visibilidade (Breakpoint 992px) ---
   &--desktop {
     display: flex;
+
     @media (max-width: 991px) {
       display: none !important;
     }
@@ -23,12 +33,23 @@
 
   &--mobile {
     display: none;
+
     @media (max-width: 991px) {
       display: flex !important;
       flex-direction: column;
       height: auto !important;
       padding: 0 !important;
       background-image: none !important;
+    }
+  }
+
+  &--remover-texto {
+    .secao-banner__text-area {
+      display: none !important;
+    }
+
+    .secao-banner__image-area {
+      margin-top: 0 !important;
     }
   }
 
@@ -89,9 +110,11 @@
     &--branco {
       color: #ffffff;
     }
+
     &--verde {
       color: #285e39;
     }
+
     &--verde-escuro {
       font-size: 50px;
       color: #00512a;
@@ -149,6 +172,7 @@
   a:hover {
     text-decoration: none;
   }
+
   &__btn {
     // 1. Garante que o botão use border-box
     box-sizing: border-box;
@@ -204,6 +228,7 @@
       border-color: $secondary-color;
       color: #fff !important;
       font-weight: 700;
+
       &::before {
         background-color: $primary-color;
       }

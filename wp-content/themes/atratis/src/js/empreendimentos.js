@@ -17,11 +17,32 @@ export function initEmpreendimentos() {
   const gridImoveis = document.getElementById("grid-imoveis");
   const btnFiltrar = document.getElementById("btn-filtrar");
 
-  // Selects
-  const selEstado = document.getElementById("filtro-estado");
-  const selCidade = document.getElementById("filtro-cidade");
-  const selBairro = document.getElementById("filtro-bairro");
-  const selEstagio = document.getElementById("filtro-estagio");
+  // Valores atuais dos filtros (atualizados via at-select-change)
+  let filtroEstado = "todos";
+  let filtroCidade = "todos";
+  let filtroBairro = "todos";
+  let filtroEstagio = "todos";
+
+  // Custom selects
+  const atSelectCidade = document.getElementById("filtro-cidade");
+  const atSelectBairro = document.getElementById("filtro-bairro");
+  const atSelectEstagio = document.getElementById("filtro-estagio");
+
+  if (atSelectCidade) {
+    atSelectCidade.addEventListener("at-select-change", (e) => {
+      filtroCidade = e.detail.value;
+    });
+  }
+  if (atSelectBairro) {
+    atSelectBairro.addEventListener("at-select-change", (e) => {
+      filtroBairro = e.detail.value;
+    });
+  }
+  if (atSelectEstagio) {
+    atSelectEstagio.addEventListener("at-select-change", (e) => {
+      filtroEstagio = e.detail.value;
+    });
+  }
 
   // 2. Trava de segurança
   if (typeof imoveisData === "undefined" || !gridImoveis) return;
@@ -231,16 +252,11 @@ export function initEmpreendimentos() {
 
   // 4. Lógica de Filtragem
   function aplicarFiltros() {
-    const est = selEstado ? selEstado.value : "todos";
-    const cid = selCidade ? selCidade.value : "todos";
-    const bai = selBairro ? selBairro.value : "todos";
-    const stg = selEstagio ? selEstagio.value : "todos";
-
     const resultados = imoveisData.filter((imovel) => {
-      let passaEstado = est === "todos" || imovel.estado === est;
-      let passaCidade = cid === "todos" || imovel.cidade === cid;
-      let passaBairro = bai === "todos" || imovel.bairro === bai;
-      let passaEstagio = stg === "todos" || imovel.estagio === stg;
+      let passaEstado = filtroEstado === "todos" || imovel.estado === filtroEstado;
+      let passaCidade = filtroCidade === "todos" || imovel.cidade === filtroCidade;
+      let passaBairro = filtroBairro === "todos" || imovel.bairro === filtroBairro;
+      let passaEstagio = filtroEstagio === "todos" || imovel.estagio === filtroEstagio;
 
       return passaEstado && passaCidade && passaBairro && passaEstagio;
     });

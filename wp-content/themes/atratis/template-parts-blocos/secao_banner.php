@@ -15,6 +15,8 @@ $descricao      = get_sub_field('descricao');
 $cor_titulo     = get_sub_field('cor_titulo') ?: 'branco';    // branco | verde
 $cor_subtitulo  = get_sub_field('cor_subtitulo') ?: 'verde';   // branco | verde
 
+$remover__texto_banner = get_sub_field('remover__texto_banner');
+
 $altura_banner  = get_sub_field('altura_banner') ?: '350px';
 
 $btn            = get_sub_field('btn_banner');
@@ -30,6 +32,9 @@ $classe_cor_sub = 'secao-banner__subtitulo--' . $cor_subtitulo;
 if ($cor_subtitulo === 'branco') {
     $classe_cor_sub .= '-on-' . $cor_titulo;
 }
+
+$classe_remover_texto = $remover__texto_banner ? 'secao-banner--remover-texto' : '';
+
 ?>
 
 <section class="secao-banner secao-banner--desktop <?php echo esc_attr($classe_extra); ?>" 
@@ -70,7 +75,7 @@ if ($cor_subtitulo === 'branco') {
     </div>
 </section>
 
-<section class="secao-banner secao-banner--mobile <?php echo esc_attr($classe_extra); ?>" 
+<section class="secao-banner secao-banner--mobile <?php echo esc_attr($classe_extra); ?> <?php echo esc_attr($classe_remover_texto); ?>" 
          style="<?php echo esc_attr($geraisCSS); ?>">
     <div class="secao-banner__text-area">
         <div class="container">

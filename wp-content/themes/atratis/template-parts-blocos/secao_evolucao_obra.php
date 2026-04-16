@@ -22,7 +22,6 @@ $classe_extra = get_sub_field('classe');
 if(!$subtitulo) $subtitulo = "ETAPAS DA OBRA";
 if(!$titulo) $titulo = "Evolução da construção";
 if(!$texto_entrega) $texto_entrega = "Entrega total";
-if(!$previsao) $previsao = "Previsão de entrega: 2027";
 ?>
 
 <section class="secao-evolucao-obra <?php echo esc_attr(trim($classe_extra)); ?>" style="<?php echo esc_attr($geraisCSS); ?>">

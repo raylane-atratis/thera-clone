@@ -84,10 +84,12 @@ $svg_data_default = '<svg width="30" height="30" viewBox="0 0 30 30" fill="none"
 
                     <div class="offer-card__divider"></div>
 
+                    <?php if($renda): ?>
                     <div class="offer-card__group">
                         <p>Renda familiar</p>
                         <h3 class="price-sub"><?php echo esc_html($renda); ?>*</h3>
                     </div>
+                    <?php endif; ?>
 
                     <a href="<?php echo esc_url($link_btn); ?>" class="offer-card__btn btn" target="_blank">
                         <?php echo esc_html($texto_btn); ?>

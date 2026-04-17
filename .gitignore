@@ -37,3 +37,5 @@ vendor/
 *.bak
 *.swp
 *~
+
+CLAUDE.md

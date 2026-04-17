@@ -20,19 +20,13 @@
 // 3. Componentes (Botões, Cards, etc)
 @use "components/buttons";
 @use "components/custom-select";
-@use "components/video-modal";
 @use "components/breadcrumb";
 @use "components/title-page";
 @use "components/share";
 @use "components/contact-form";
 @use "components/card_blog";
-@use "components/card_destaque";
 @use "components/search-modal";
 @use "components/swiper";
-@use "components/card_materiais_gratuitos";
-@use "components/content-card-imprensa";
-@use "components/card_nossas_lojas";
-@use "components/canal-vendas";
 
 // 4. Blocos (ACF Flexible Content)
 // Sempre que criar um bloco novo, importe aqui
@@ -41,39 +35,11 @@
 @use "blocks/secao_texto";
 @use "blocks/secao_fale_conosco";
 @use "blocks/secao_formulario_contato";
-@use "blocks/secao_perguntas_frequentes";
-@use "blocks/secao_sobre";
 @use "blocks/secao_depoimento";
 @use "blocks/secao_blog";
-@use "blocks/secao_condicoes_especiais";
-@use "blocks/secao_imagem_lista";
-@use "blocks/secao_quem_somos";
 @use "blocks/secao_empreendimentos";
-@use "blocks/secao_imprensa";
-@use "blocks/secao_contato_imprensa";
-@use "blocks/secao_evolucao_obra";
-@use "blocks/secao_banner";
-@use "blocks/secao-oferta";
-@use "blocks/secao_full_carrossel";
-@use "blocks/secao-diferenciais";
-@use "blocks/secao_ficha_tecnica";
-@use "blocks/secao-video-inst";
-@use "blocks/secao-plantas";
-@use "blocks/secao-localizacao";
-@use "blocks/secao-newsletter-empreendimentos";
-@use "blocks/secao_timeline";
-@use "blocks/secao_proposito";
-@use "blocks/secao_certificados";
-@use "blocks/secao-linha-produtos";
-@use "blocks/secao_video";
-@use "blocks/secao_conquistas";
-@use "blocks/secao_pilares_esg";
-@use "blocks/secao_ods";
 
 // 5. Páginas Específicas
 @use "pages/not-found";
 @use "pages/page-gutenberg";
 @use "pages/search";
-@use "pages/archive-materiais";
-@use "pages/archive-nossas-lojas";
-@use "pages/archive-podcast";

@@ -1,0 +1,93 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+// ============================================================
+// COMPONENTE: Card Serviço
+// Reutilizável em listagens de serviços (carrossel, grids, etc.)
+// ============================================================
+
+.card-servico {
+  background: $background-color;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: $shadow-sm;
+  transition: box-shadow $transition-base, transform $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-4px);
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: none;
+
+      .card-servico__img {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &__imagem {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: #f0f0f0;
+    flex-shrink: 0;
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-slow;
+  }
+
+  &__body {
+    padding: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    flex: 1;
+  }
+
+  &__titulo {
+    display: block;
+    font-family: $font-heading;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: $text-color-dark;
+    margin: 0;
+  }
+
+  &__descricao {
+    font-family: $font-primary;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: $text-color;
+    margin: 0;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @include mobile {
+    &__titulo {
+      font-size: 18px;
+    }
+  }
+}

@@ -3,73 +3,51 @@
 
 .btn {
   display: inline-flex;
-  flex-direction: row; // Garante que o ícone fique ao lado do texto
-  padding: 10px 30px;
+  flex-direction: row;
+  padding: 8px 26px;
   justify-content: center;
   align-items: center;
   gap: 10px;
+  width: fit-content;
+  min-height: 45px;
 
-  min-height: 49px;
-
-  font-size: 1rem;
-  font-weight: 700;
+  font-family: "Sora", sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 29px;
   text-align: center;
-  border: 1px solid transparent;
-  border-radius: 20px 0;
+  border: 1px solid #1f2154;
+  border-radius: 10px;
   cursor: pointer;
   text-decoration: none;
-  line-height: 1.5;
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 
-  background-color: $primary-color;
-  color: #132b1b;
-
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 100%;
-    background-color: $secondary-color;
-    transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-    z-index: -1;
-  }
+  background-color: #1f2154;
+  color: #bbdadf;
 
   // Ajuste padrão para ícones dentro do botão
   svg,
   img {
     flex-shrink: 0;
-    transition: all 0.4s ease;
+    transition: filter 0.3s ease;
   }
 
   &:hover {
-    color: #fff;
+    color: $primary-color;
     text-decoration: none;
-    box-shadow: none;
-    transform: none;
-    border: 1px solid $primary-color;
-
-    &::before {
-      width: 100%; // Efeito de preenchimento deslizante
-    }
+    background-color: $secondary-color;
+    border-color: #2a2d6a;
 
     svg,
     img {
-      // Apenas inversão de cor para branco, sem movimentação
-      filter: brightness(0) invert(1);
-      transform: none;
+      filter: brightness(0) saturate(100%) invert(85%) sepia(20%) saturate(247%) hue-rotate(139deg) brightness(93%) contrast(89%);
     }
   }
 
   &:active {
-    transform: scale(0.98); // Efeito de clique simples e clean
+    background-color: #171943;
+    border-color: #171943;
   }
 
   // Variação outline (caso precise depois)

@@ -18,7 +18,7 @@ body {
   background: $background-color;
 
   @include desktop {
-    padding-top: 79px;
+    padding-top: 116px;
   }
 
   @media screen and (max-width: 1023px) {
@@ -37,6 +37,30 @@ h4,
 h5,
 h6 {
   font-family: $font-heading;
+}
+
+h1 {
+  // font-size: 40px;
+  font-size: rem(40);
+  line-height: rem(50);
+}
+
+h2 {
+  // font-size: 36px;
+  font-size: rem(36);
+  line-height: rem(40);
+}
+
+h3 {
+  // font-size: 26px;
+  font-size: rem(26);
+  line-height: rem(33);
+}
+
+h4 {
+  // font-size: 22px;
+  font-size: rem(22);
+  line-height: rem(31);
 }
 
 ul,

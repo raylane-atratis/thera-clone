@@ -64,6 +64,7 @@
       .secao-depoimento__slide-img {
         transform: scale(1.05);
       }
+
       .secao-depoimento__play-btn {
         background-color: rgba(30, 30, 30, 0.1);
       }
@@ -97,11 +98,9 @@
     height: 100%;
     z-index: 2;
     // Gradiente do Figma: preto 20% transparente em cima, 60% escuro embaixo
-    background: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0) 20%,
-      rgba(0, 0, 0, 0.7) 100%
-    );
+    background: linear-gradient(180deg,
+        rgba(0, 0, 0, 0) 20%,
+        rgba(0, 0, 0, 0.7) 100%);
   }
 
   &__play-btn {
@@ -155,24 +154,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-
-    .swiper-pagination-bullet {
-      width: 12px;
-      height: 6px;
-      border-radius: 4px;
-      background: #e0e0e0;
-      opacity: 1;
-      margin: 0;
-      transition:
-        width $transition-fast,
-        background-color $transition-fast;
-
-      &-active {
-        width: 24px;
-        background-color: #e75012; // A cor laranja do design de referência
-      }
-    }
+    gap: 7px;
   }
 
   // Setas Customizadas de Navegação
@@ -210,6 +192,7 @@
 
     &--prev {
       left: 16px;
+
       @include desktop {
         left: -32px; // Metade do botão fora do container no desktop
       }
@@ -217,6 +200,7 @@
 
     &--next {
       right: 16px;
+
       @include desktop {
         right: -32px;
       }

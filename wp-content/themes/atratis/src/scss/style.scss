@@ -3,7 +3,6 @@
 // 1. Configurações e Ferramentas (Base)
 @use "base/variables";
 @use "base/mixins";
-@use "base/typography";
 @use "base/bootstrap-grid";
 @use "base/reset";
 @use "base/accessibility";
@@ -25,6 +24,7 @@
 @use "components/share";
 @use "components/contact-form";
 @use "components/card_blog";
+@use "components/card_servico";
 @use "components/search-modal";
 @use "components/swiper";
 
@@ -38,6 +38,11 @@
 @use "blocks/secao_depoimento";
 @use "blocks/secao_blog";
 @use "blocks/secao_empreendimentos";
+@use "blocks/secao_area_acesso_rapido";
+@use "blocks/secao_logos";
+@use "blocks/secao_separador";
+@use "blocks/secao_servicos";
+@use "blocks/secao_vantagens_beneficios";
 
 // 5. Páginas Específicas
 @use "pages/not-found";

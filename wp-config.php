@@ -20,22 +20,22 @@
 
 // ** Database settings - You can get this info from your web host ** //
 /** The name of the database for WordPress */
-define( 'DB_NAME', 'dev_victa' );
+define('DB_NAME', 'dev_thera');
 
 /** Database username */
-define( 'DB_USER', 'root' );
+define('DB_USER', 'root');
 
 /** Database password */
-define( 'DB_PASSWORD', '' );
+define('DB_PASSWORD', '');
 
 /** Database hostname */
-define( 'DB_HOST', 'localhost' );
+define('DB_HOST', 'localhost');
 
 /** Database charset to use in creating database tables. */
-define( 'DB_CHARSET', 'utf8mb4' );
+define('DB_CHARSET', 'utf8mb4');
 
 /** The database collate type. Don't change this if in doubt. */
-define( 'DB_COLLATE', '' );
+define('DB_COLLATE', '');
 
 /**#@+
  * Authentication unique keys and salts.
@@ -48,14 +48,14 @@ define( 'DB_COLLATE', '' );
  *
  * @since 2.6.0
  */
-define( 'AUTH_KEY',         'u(UR@|#_Iztp ?15,q8M%bYc[6iF@<$rI[*<W[z20r/us$@u{;voqXqD3`x.9:d ' );
-define( 'SECURE_AUTH_KEY',  '1_o#cFEYd{VBlJX@;OL`&_-bV`HacjveIV|;5D2S?eE*3RKW<bf{=!/9|wr!r~`P' );
-define( 'LOGGED_IN_KEY',    'O.X#IX2+BJP>Hox<[@o)Iu4u^Nu%3W]r6C:u]{qGrB$].Dv%fMCF2#bOI9 O{EE=' );
-define( 'NONCE_KEY',        '#&e2YK>uSKboX|ePr7v]vkDD8>Y8&sm! (L-V}Xjn%}?!#Ar MCB/6V;:rA^t.gC' );
-define( 'AUTH_SALT',        'R,r4h<`<i.7S/Fy3fA6-Q:U4 D5.#&6{CU@K)_f ;fpo9hS=~Vag)&?a NkOUVy]' );
-define( 'SECURE_AUTH_SALT', '9`1ce]8Co3y3z}b`zylplFFLf<.eZi`|U,N*!<R~jJdwd&mI%agL9.#KYt-&l/#g' );
-define( 'LOGGED_IN_SALT',   ';fp@fzhv>jWAZy3vd2f(RDDR?gC~yUm6>BG9^~Fn2~844X79elUFI}1$6t~)Le_R' );
-define( 'NONCE_SALT',       '@Dh?kvaF]$mv8HJollPZI6[%K_x)Er:~+yg}Y7106%.;,^P4kcJ:ks:C#L_!B.my' );
+define('AUTH_KEY', 'u(UR@|#_Iztp ?15,q8M%bYc[6iF@<$rI[*<W[z20r/us$@u{;voqXqD3`x.9:d ');
+define('SECURE_AUTH_KEY', '1_o#cFEYd{VBlJX@;OL`&_-bV`HacjveIV|;5D2S?eE*3RKW<bf{=!/9|wr!r~`P');
+define('LOGGED_IN_KEY', 'O.X#IX2+BJP>Hox<[@o)Iu4u^Nu%3W]r6C:u]{qGrB$].Dv%fMCF2#bOI9 O{EE=');
+define('NONCE_KEY', '#&e2YK>uSKboX|ePr7v]vkDD8>Y8&sm! (L-V}Xjn%}?!#Ar MCB/6V;:rA^t.gC');
+define('AUTH_SALT', 'R,r4h<`<i.7S/Fy3fA6-Q:U4 D5.#&6{CU@K)_f ;fpo9hS=~Vag)&?a NkOUVy]');
+define('SECURE_AUTH_SALT', '9`1ce]8Co3y3z}b`zylplFFLf<.eZi`|U,N*!<R~jJdwd&mI%agL9.#KYt-&l/#g');
+define('LOGGED_IN_SALT', ';fp@fzhv>jWAZy3vd2f(RDDR?gC~yUm6>BG9^~Fn2~844X79elUFI}1$6t~)Le_R');
+define('NONCE_SALT', '@Dh?kvaF]$mv8HJollPZI6[%K_x)Er:~+yg}Y7106%.;,^P4kcJ:ks:C#L_!B.my');
 
 /**#@-*/
 
@@ -85,7 +85,7 @@ $table_prefix = 'mm_sec_';
  *
  * @link https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/
  */
-define( 'WP_DEBUG', false );
+define('WP_DEBUG', false);
 
 /* Add any custom values between this line and the "stop editing" line. */
 
@@ -94,8 +94,8 @@ define( 'WP_DEBUG', false );
 /* That's all, stop editing! Happy publishing. */
 
 /** Absolute path to the WordPress directory. */
-if ( ! defined( 'ABSPATH' ) ) {
-	define( 'ABSPATH', __DIR__ . '/' );
+if (!defined('ABSPATH')) {
+	define('ABSPATH', __DIR__ . '/');
 }
 
 /** Sets up WordPress vars and included files. */

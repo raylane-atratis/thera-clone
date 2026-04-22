@@ -3,31 +3,32 @@
 // ============================================================
 
 // Cores Primárias
-$primary-color: #42ce02;
-$secondary-color: #00512a;
-$tertiary-color: #c4d663;
+$primary-color: #171751;
+$secondary-color: #B6E2BE;
+$tertiary-color: #BBDADF;
 
 // Cores de Superfície
 $background-color: #fff;
-$background-alt: rgba(#00512a, 0.1);
-$surface-dark: #1a1a1a;
-$background-header: #003f21;
+$background-alt: rgba(#171751, 0.1);
+$surface-dark: #171751;
+$background-header: #fff;
 
 // Cores Específicas
-$dot-active-color: #bebebe;
-$dot-inactive-color: #bebebe4d;
-$title-color: #00512a;
-$btn-text-color: #00512a;
+$dot-active-color: #171751;
+$dot-inactive-color: #17175133;
+$title-color: #171751;
+$btn-text-color: #BBDADF;
 
 // Cores de Texto
-$text-color: #484d51;
-$text-color-light: #999;
-$text-color-dark: #00512a; // Títulos geralmente usam essa variável
-$text-color-link-menu: #1a1a1a;
+$text-color: #52677A; // Títulos geralmente usam essa variável
+$text-color-light: #BBDADF; // Para textos que precisam de menos contraste 
+$text-color-dark : #171751; // Para textos que precisam de mais contraste
+$text-color-link-menu: #52677A;
+$text-color-success: #3A653A;
 
 // Tipografia
 $font-primary: "Sora", sans-serif;
-$font-heading: "Articulat CF", sans-serif;
+$font-heading: "Geom", sans-serif;
 $font-stack: $font-primary;
 $font-size-base: 16px;
 

@@ -6,6 +6,14 @@
   position: relative;
   overflow: hidden; // Evita que shapes vazem
 
+  &.secao-texto-imagem-sobre {
+    .wrapper-imagem {
+      display: flex;
+      justify-content: center;
+
+    }
+  }
+
   @include mobile {
     padding: 40px 0;
   }
@@ -30,28 +38,38 @@
 
   // --- Tipografia ---
   .subtitulo-tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+
+    text-align: center;
     font-family: $font-primary;
-    font-size: 1.125rem;
+    font-size: rem(15);
+    font-style: normal;
     font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: $secondary-color;
-    margin-bottom: 0.5rem;
+    line-height: 29px;
+    color: $text-color-success;
+    margin-bottom: 12px;
+
+    background: rgba(182, 226, 190, 0.68);
+    border-radius: 1000px;
+    width: fit-content;
+    padding: 3px 15px;
   }
 
   .titulo-bloco {
     font-family: $font-heading;
-    font-size: 2.375rem; // ~56px
-    line-height: 47px;
-    font-weight: 700;
-    color: $secondary-color;
+    font-size: rem(36);
+    font-style: normal;
+    font-weight: 600;
+    line-height: 40px;
+    color: $primary-color;
+    margin-bottom: 10px;
 
     /*  max-width: 524px; */
 
     @include mobile {
-      font-size: 2rem;
-      line-height: 40px;
+      font-size: 30px;
+      line-height: 1.15;
       margin-bottom: 20px;
     }
   }
@@ -85,15 +103,6 @@
     }
   }
 
-  // --- Botão ---
-  .btn-primary {
-    width: fit-content;
-    color: $secondary-color;
-
-    &:hover {
-      color: #fff;
-    }
-  }
 
   .wrapper-conteudo {
     height: 100%;

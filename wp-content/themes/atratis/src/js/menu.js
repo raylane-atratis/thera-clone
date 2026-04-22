@@ -5,6 +5,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const siteHeader = document.querySelector('.site-header');
   const body = document.body;
 
+  // --- DROPDOWN ATENDIMENTO ---
+  const atendimentoBtn = document.querySelector('.js-atendimento-toggle');
+  const atendimentoDropdown = document.querySelector('.atendimento-dropdown');
+
+  if (atendimentoBtn && atendimentoDropdown) {
+    atendimentoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = atendimentoDropdown.classList.contains('is-open');
+      atendimentoDropdown.classList.toggle('is-open', !isOpen);
+      atendimentoBtn.setAttribute('aria-expanded', !isOpen);
+    });
+
+    document.addEventListener('click', () => {
+      atendimentoDropdown.classList.remove('is-open');
+      atendimentoBtn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
   // --- 1. MOBILE MENU TOGGLE ---
   if (menuToggle) {
     menuToggle.addEventListener('click', () => {

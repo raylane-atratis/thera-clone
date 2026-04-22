@@ -213,8 +213,11 @@
       &::after {
         content: '';
         position: absolute;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: rgba(0,0,0,0.4); // Efeito escurecer no overlay
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4); // Efeito escurecer no overlay
         opacity: 0;
         transition: opacity 0.4s ease;
         z-index: 1;
@@ -232,7 +235,7 @@
     &:hover .card-imovel__imagem img {
       transform: scale(1.1);
     }
-    
+
     &:hover .card-imovel__imagem::after {
       opacity: 1; // Aplica o filtro escuro no hover
     }
@@ -348,23 +351,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
     margin-top: 30px;
-
-    .swiper-pagination-bullet {
-      width: 12px;
-      height: 6px;
-      border-radius: 4px;
-      background: #e0e0e0;
-      opacity: 1;
-      margin: 0;
-      transition: all 0.3s ease;
-
-      &-active {
-        width: 24px;
-        background-color: var(--Verde-claro, #46d20f);
-      }
-    }
   }
 
   // ─── SETAS DE NAVEGAÇÃO (laterais, centralizadas nos cards) ───
@@ -449,22 +437,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-
-    .swiper-pagination-bullet {
-      width: 12px;
-      height: 6px;
-      border-radius: 4px;
-      background: #e0e0e0;
-      opacity: 1;
-      margin: 0;
-      transition: all 0.3s ease;
-
-      &-active {
-        width: 24px;
-        background-color: var(--Verde-claro, #46d20f);
-      }
-    }
+    gap: 7px;
   }
 
   // ─── CTA "Ver todos" ───

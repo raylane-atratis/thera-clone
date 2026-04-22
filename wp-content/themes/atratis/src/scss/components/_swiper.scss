@@ -12,22 +12,41 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .swiper-pagination-bullet {
-  width: 14px !important;
-  height: 14px !important;
-  background: $dot-inactive-color !important;
+  width: 30px !important;
+  height: 30px !important;
+  background: transparent !important;
   opacity: 1 !important;
-  border-radius: 6px 0 6px 0 !important; // Formato folha inativa (Borda Esquerda-Superior e Direita-Inferior arredondada)
+  border-radius: 0 !important;
   margin: 0 !important;
   transition: all 0.3s ease;
   cursor: pointer;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: $dot-inactive-color;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 0L19.0514 10.9486L30 15L19.0514 19.0514L15 30L10.9486 19.0514L0 15L10.9486 10.9486L15 0Z'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 0L19.0514 10.9486L30 15L19.0514 19.0514L15 30L10.9486 19.0514L0 15L10.9486 10.9486L15 0Z'/%3E%3C/svg%3E");
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    transition: background-color 0.3s ease;
+  }
 
   &-active {
-    width: 38px !important;
-    background: $dot-active-color !important;
-    border-radius: 6px 0 6px 0 !important; // Formato folha esticada (Borda Esquerda-Superior e Direita-Inferior arredondada)
+    width: 30px !important;
+
+    &::before {
+      background-color: $dot-active-color;
+    }
   }
 }

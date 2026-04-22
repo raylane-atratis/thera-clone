@@ -1,236 +1,495 @@
 @use "../base/variables" as *;
 @use "../base/mixins" as *;
 
+// ============================================================
+// FOOTER — Fundo navy (#171751), duas seções:
+//   footer-links-area: logo+redes | 3 colunas (nav | end+selos | contatos)
+//   footer-bottom-bar: LGPD | ICC | badge
+// ============================================================
+
 .site-footer {
-  background: $secondary-color;
+  background-color: $primary-color;
+  color: rgba(#fff, 0.85);
+}
 
-  // ===== Área de Links =====
-  .footer-links-area {
-    position: relative;
-    overflow: hidden;
-    padding: 60px 0 40px;
-    border-top: 1px solid #e8e8e8;
+// ============================================================
+// ÁREA DE LINKS
+// ============================================================
 
-    .container {
-      position: relative;
+.footer-links-area {
+  padding: 48px 0 56px;
+
+  @include mobile {
+    padding: 36px 0 40px;
+  }
+}
+
+// ============================================================
+// LINHA 1: Logo + Redes Sociais
+// ============================================================
+
+.logo-redes-sociais {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(#fff, 0.12);
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .logo {
+    flex-shrink: 0;
+
+    img {
+      max-width: 140px;
+      height: auto;
+      display: block;
     }
+  }
+}
 
-    @include mobile {
-      padding: 40px 0 30px;
+// Redes Sociais (footer)
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  @include mobile {
+    gap: 14px;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__label {
+    font-family: $font-heading;
+    font-size: rem(22);
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none !important;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+
+    li {
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
   }
 
-  .footer-row {
-    margin-bottom: 32px;
-    position: relative;
-    z-index: 1;
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 7px 10px;
+    border-radius: $radius-md;
+    text-decoration: none;
+    transition: background-color $transition-fast;
 
-    .col-lg-2 {
-      flex: 0 0 auto;
-      width: 19%;
+    &:hover {
+      background-color: rgba(#fff, 0.16);
     }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background: $secondary-color;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: $primary-color;
+
+      path,
+      rect,
+      circle,
+      polygon {
+        fill: $primary-color;
+      }
+    }
+  }
+
+  &__name {
+    font-family: $font-primary;
+    font-size: rem(15);
+    font-weight: 400;
+    color: rgba(#fff, 0.9);
+  }
+}
+
+// ============================================================
+// LINHA 2: 3 colunas (nav | end+selos | contatos)
+// ============================================================
+
+.footer-row {
+  margin-bottom: 0;
+}
+
+.footer-col {
+  margin-bottom: 24px;
+
+  @include mobile {
+    margin-bottom: 28px;
+    text-align: center;
+  }
+}
+
+// Títulos de seção
+.footer-title {
+  display: block;
+  font-family: $font-heading;
+  font-size: rem(22);
+  font-weight: 600;
+  color: $secondary-color;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+// Lista de navegação
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  @include mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  li {
+    margin-bottom: 10px;
 
     &:last-child {
       margin-bottom: 0;
     }
-  }
 
-  .footer-col {
-    margin-bottom: 24px;
+    a {
+      font-family: $font-primary;
+      font-size: rem(15);
+      font-weight: 400;
+      color: rgba(#fff, 0.70);
+      text-decoration: none;
+      transition: color $transition-fast;
+      line-height: 1.5;
+      display: inline-block;
 
-    @include mobile {
-      margin-bottom: 20px;
-      text-align: center;
+      &:hover {
+        color: $secondary-color;
+      }
     }
   }
+}
 
-  .footer-title {
+// Endereço
+.endereco {
+  margin-bottom: 32px;
+
+  p {
+    margin: 0;
+    font-family: $font-primary;
+    font-size: 0.9375rem;
+    color: rgba(#fff, 0.72);
+    line-height: 1.7;
+    max-width: 200px;
+  }
+}
+
+// Selos
+.selo {
+  @include mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .content-selo {
+    display: inline-block;
+    background-color: #fff;
+    border-radius: $radius-lg;
+    padding: 12px 40px;
+    margin-top: 4px;
+
+    img {
+      display: block;
+      max-width: 130px;
+      height: auto;
+    }
+  }
+}
+
+// ============================================================
+// CARD DE CONTATOS
+// ============================================================
+
+.contatos-card {
+  background-color: rgba(#fff, 0.06);
+  border: 1px solid rgba(#fff, 0.14);
+  border-radius: $radius-xl;
+  padding: 24px 22px 22px;
+
+  &__header {
+    margin-bottom: 10px;
+
+    span {
+      display: block;
+      font-family: $font-heading;
+      font-size: rem(22);
+      font-weight: 400;
+      color: $secondary-color;
+      line-height: 1.4;
+    }
+
+    strong {
+      display: block;
+      font-family: $font-heading;
+      font-size: rem(22);
+      font-weight: 600;
+      color: $secondary-color;
+      line-height: 1.35;
+    }
+  }
+}
+
+.footer-contacts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  >span {
     display: block;
-    font-family: $font-heading;
-    font-size: 23px;
+    font-family: $font-primary;
+    font-size: rem(18);
     font-weight: 700;
     color: #fff;
-    margin-bottom: $spacing-sm;
-    line-height: 1.4;
+    margin-top: 16px;
+    margin-bottom: 10px;
 
-    @include mobile {
-      text-align: center;
+    &:first-child {
+      margin-top: 0;
     }
   }
 
-  .footer-links {
+  ul {
     list-style: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 
-    @include mobile {
-      display: flex;
-      flex-direction: column;
+    li a {
+      display: inline-flex;
       align-items: center;
-      text-align: center;
+      gap: 8px;
+      font-family: $font-primary;
+      font-size: rem(18);
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: lighten(#B6E2BE, 10%);
+      }
+
+      .icon {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+
+        svg {
+          width: 25px;
+          height: 25px;
+        }
+      }
+    }
+  }
+}
+
+// ============================================================
+// BARRA INFERIOR
+// ============================================================
+
+.footer-bottom-bar {
+  background-color: #fff;
+  padding: 16px 0;
+  border-top: 1px solid rgba(#fff, 0.1);
+
+  .footer-links {
+    a {
+      color: $primary-color;
+    }
+  }
+}
+
+.footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  // Centro: ICC logo sempre centralizado em relação ao container
+  .footer-logo-icc {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  @include mobile {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding-bottom: 40px;
+
+    .footer-logo-icc {
+      position: static;
+      transform: none;
+    }
+  }
+}
+
+// Wrapper para garantir o posicionamento relativo do absolute
+.footer-bottom-bar .container {
+  position: relative;
+}
+
+.footer-info-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  @include mobile {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  // LGPD
+  .icon-lgpd {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    svg {
+      width: 22px;
+      height: 20px;
+      flex-shrink: 0;
+
+      path {
+        fill: $primary-color;
+      }
     }
 
-    li {
-      margin-bottom: 12px;
+    strong {
+      font-family: $font-primary;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: $primary-color;
+    }
+  }
 
-      &:last-child {
-        margin-bottom: 0;
+  // Menu LGPD (Política de privacidade / Termos de Uso)
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+
+    li {
+      display: flex;
+      align-items: center;
+
+      &::before {
+        content: "•";
+        margin: 0 8px;
+        color: rgba(#fff, 0.4);
       }
 
       a {
         font-family: $font-primary;
-        font-size: 18px;
-        font-weight: 400;
-        color: rgba(255, 255, 255, 0.7); // #484d51
+        font-size: 0.8125rem;
+        color: rgba(#fff, 0.6);
         text-decoration: none;
-        transition: all $transition-fast;
-        line-height: 1.5;
-        display: inline-block;
+        transition: color $transition-fast;
 
         &:hover {
-          text-decoration: underline;
+          color: #fff;
         }
       }
     }
   }
+}
 
-  // ===== Decoração SVG =====
-  .footer-decoration {
-    position: absolute;
-    // O menu ocupa exatamente 3 colunas de 4 possíveis no Bootstrap (75%)
-    // Posicionamos o SVG no começo do último quarto da tela
-    left: 75%;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    z-index: 0;
+// ICC Logo
+.footer-logo-icc {
+  display: flex;
+  align-items: center;
 
-    img {
-      width: 670px; // Tamanho fixo original, ele nunca vai encolher
-      max-width: none;
-      height: auto;
-      opacity: 1;
+  svg,
+  img {
+    max-height: 42px;
+    width: auto;
+    display: block;
+  }
+}
+
+// Assinatura Atratis
+.footer-bottom-right {
+  .assinatura {
+    .ir {
       display: block;
-    }
+      width: 40px;
+      height: 40px;
+      background-image: var(--bg-image);
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.65;
+      transition: opacity $transition-fast;
+      overflow: hidden;
+      text-indent: -9999px;
 
-    // Abaixo de 992px - oculto pedido
-    @media (max-width: 991px) {
-      display: none;
-    }
-  }
-
-  // ===== Barra Inferior =====
-  .footer-bottom-bar {
-    background: #004122; // #00512a
-    padding: 18px 0;
-    border-top: 1px solid #4c8569;
-  }
-
-  .footer-bottom-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-
-    @include mobile {
-      flex-direction: column;
-      text-align: center;
-      gap: 20px;
-      padding-bottom: 45px;
-    }
-  }
-
-  .footer-info-group {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-
-    @include mobile {
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .footer-logo {
-      img {
-        max-width: 120px;
-        height: auto;
-        // Filtro para transformar a logo para o verde $primary-color (#42ce02) a partir de qualquer cor:
-        filter: brightness(0) saturate(100%) invert(54%) sepia(96%)
-          saturate(2643%) hue-rotate(63deg) brightness(105%) contrast(100%);
-      }
-    }
-
-    .footer-separator {
-      width: 1px;
-      height: 24px;
-      background-color: #ffffff4d; // Divisor solicitado
-
-      @include mobile {
-        width: 100%;
-        height: 1px;
-      }
-    }
-
-    .footer-social {
-      ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        gap: 12px;
-
-        li a {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 36px;
-          height: 36px;
-          border-radius: 5px; // Raio quadrado de 5px (não mais 50%)
-          background: rgba(255, 255, 255, 0.15);
-          transition: background $transition-fast;
-
-          &:hover {
-            background: rgba(255, 255, 255, 0.3);
-          }
-
-          svg {
-            width: 18px;
-            height: 18px;
-
-            path {
-              fill: #fff;
-            }
-          }
-        }
-      }
-    }
-
-    .footer-cnpj {
-      p {
-        margin: 0;
-        font-family: $font-primary;
-        font-size: 1rem;
-        font-weight: 400;
-        color: rgba(255, 255, 255, 0.7);
-      }
-    }
-  }
-
-  .footer-bottom-right {
-    .atratis-badge {
-      display: flex;
-      align-items: center;
-
-      .atratis-logo {
-        max-height: 24px;
-        width: auto;
-        filter: brightness(0) invert(1);
-        opacity: 0.7;
-        transition: opacity $transition-fast;
-      }
-
-      &:hover .atratis-logo {
+      &:hover {
         opacity: 1;
       }
     }

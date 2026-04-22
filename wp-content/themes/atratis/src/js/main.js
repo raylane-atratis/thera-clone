@@ -15,6 +15,7 @@ import { initPhoneMasks, initCpfMasks, initMoneyMasks } from "./masks.js";
 import { initAnimations } from "./animations.js";
 import { initSearch } from "./search.js";
 import { initSecaoDepoimentoSwiper } from "./secao-depoimento-swiper.js";
+import { initSecaoServicosSwiper } from "./secao-servicos-swiper.js";
 import { initEmpreendimentos } from "./empreendimentos.js";
 import "./forms-select-estados-municipios.js";
 import { initCustomSelects } from "./custom-select.js";
@@ -27,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initAnimations();
   initSearch();
   initSecaoDepoimentoSwiper();
+  initSecaoServicosSwiper();
   initEmpreendimentos();
   initCustomSelects();
   // Binding global do Fancybox
